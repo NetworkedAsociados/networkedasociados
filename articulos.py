@@ -593,16 +593,16 @@ A['/p/sobre-mi.html'] = dict(
 
 # =====================================================================  PLANTILLA NRZ
 NRZ_WA = WA + '?text=' + 'Hola%20John%2C%20quiero%20mi%20clave%20personal%20de%20la%20plantilla%20NRZ.%20Mi%20cuenta%20MT5%20es%3A%20'
-NRZ_TRIAL_KEY = 'AAAAA-AAACB-6EFAA-AAAAA-AAAAA-XGF6Q-GQL'   # prueba gratuita, vence el 30 de noviembre de 2026
+NRZ_TRIAL_KEY = 'AAAAA-AAACC-UEGEA-AAAAA-AAABJ-NST7T-WV6'   # prueba gratuita, vence el 9 de diciembre de 2026
 A['/2026/11/plantilla-nrz.html'] = dict(
     hero=dict(kicker='Plantilla NRZ · MetaTrader 5', titulo='Deja de adivinar. Empieza a leer el mercado.',
-              lead='Networked Reaction Zones marca en tu gráfico dónde mirar, dónde entrar, dónde salir si fallas y hasta dónde puede llegar el precio. Es la plantilla que usamos en las prácticas en vivo, y puedes probarla gratis hasta el 30 de noviembre.',
+              lead='Networked Reaction Zones marca en tu gráfico dónde mirar, dónde entrar, dónde salir si fallas y hasta dónde puede llegar el precio. Es la plantilla que usamos en las prácticas en vivo, y puedes probarla gratis hasta el 9 de diciembre.',
               botones=[('Descargar NRZ', '/assets/nrz/NRZ_Indicator.ex5', 'b-acc'), ('Probar gratis', '#prueba', 'b-ghost')]),
     caps=[
-        cap('prueba', 'Prueba gratis', 'Pruébala gratis hasta el 30 de noviembre',
+        cap('prueba', 'Prueba gratis', 'Pruébala gratis hasta el 9 de diciembre',
             P('Esta clave funciona en <b>cualquier cuenta de MetaTrader 5</b>, incluso en una cuenta <b>demo</b>, para que veas la plantilla en vivo sin arriesgar dinero. Toca <b>Copiar</b> y sigue el tutorial de abajo.'),
             Codigo('Clave de prueba gratuita', NRZ_TRIAL_KEY),
-            Nota('ok', 'Vence sola', 'La clave se desactiva automáticamente al terminar el 30 de noviembre de 2026. Si te gustó, pide tu clave personal y sigue usándola en la cuenta que pactemos.')),
+            Nota('ok', 'Vence sola', 'La clave se desactiva automáticamente al terminar el 9 de diciembre de 2026. Si te gustó, pide tu clave personal y sigue usándola en la cuenta que pactemos.')),
         cap('tutorial', 'Tutorial', 'De cero a funcionando en 5 minutos',
             P('Necesitas un computador con Windows y <b>MetaTrader 5</b> instalado. Si no tienes cuenta, abre una demo gratis en tu broker.'),
             Pasos(('Descarga la plantilla', 'Toca <b>Descargar NRZ</b>. Se guarda el archivo <b>NRZ_Indicator.ex5</b> en tu carpeta de Descargas.'),
