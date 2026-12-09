@@ -52,7 +52,7 @@ ICON = {
  'menu': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
 }
 
-NAV = [('', 'Inicio', 'inicio'), ('brokers/', 'Brokers', 'brokers'), ('fondeo/', 'Fondeo', 'fondeo'),
+NAV = [('inicio/', 'Inicio', 'inicio'), ('brokers/', 'Brokers', 'brokers'), ('fondeo/', 'Fondeo', 'fondeo'),
        ('zona-de-peligro/', 'Zona de peligro', 'peligro'), ('contenido/', 'Contenido', 'contenido'),
        ('libro/', 'Mi libro', 'libro'), ('aplicaciones/', 'Aplicaciones', 'apps'), ('p/sobre-mi.html', 'Sobre mí', 'sobre')]
 NAVSUB = {'brokers': 'Análisis y opiniones', 'fondeo': 'Cuentas financiadas', 'peligro': 'Alertas y riesgos',
@@ -77,10 +77,10 @@ def header(b, cur):
 <button class="nx-iconbtn nx-search-btn" data-search aria-label="Buscar">{ICON["search"]}<span class="t">Buscar</span><kbd>Ctrl K</kbd></button>
 <button class="nx-iconbtn nx-menu" aria-label="Abrir menú" aria-expanded="false">{ICON["menu"]}</button>
 <a class="nx-iconbtn nx-entrar" href="{b}bitacora/">Entrar</a>
-<a class="nx-join" href="{b}comunidad/">Únete gratis</a>
+<a class="nx-join" href="https://comunidad.networkedasociados.com/">Comunidad</a>
 </div></header>
 <a class="nx-live" id="nx-live" hidden target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><b>John está en vivo</b><span class="t" id="nx-live-t">Toca para unirte al live en YouTube</span><span aria-hidden="true">→</span></a>
-<div class="nx-drawer"><div class="nx-wrap">{drawer}<a href="{b}comunidad/">Comunidad<small>Redes y canales</small></a><a href="{b}equipo/">Únete al equipo<small>Mentoría NETWORKED y plantilla NRZ</small></a><a href="{b}bitacora/">Entrar a Bitácora Trader<small>Tu bitácora en la web</small></a></div></div>
+<div class="nx-drawer"><div class="nx-wrap">{drawer}<a href="https://comunidad.networkedasociados.com/">Comunidad Networked<small>Psicotrading, herramientas y equipo</small></a><a href="{b}comunidad/">Redes y canales<small>Sígueme</small></a><a href="{b}equipo/">Únete al equipo<small>Mentoría NETWORKED y plantilla NRZ</small></a><a href="{b}bitacora/">Entrar a Bitácora Trader<small>Tu bitácora en la web</small></a></div></div>
 <div class="nx-search" id="nx-search" hidden role="dialog" aria-modal="true" aria-label="Buscar en el sitio"><div class="box">
 <input id="nx-q" type="search" placeholder="Busca un broker, empresa o tema…" autocomplete="off" aria-label="Buscar">
 <ul id="nx-res"></ul><div class="hint"><span>↑ ↓ para moverte · Enter para abrir</span><span>Esc para cerrar</span></div></div></div>'''
@@ -348,8 +348,8 @@ def build():
     contenido = sorted(PAGS, key=lambda p: p['publicado'], reverse=True)
     best = max([e for e in brokers if e.get('calificacion')], key=lambda e: e['calificacion'])
 
-    # ---- inicio ----
-    b = './'
+    # ---- inicio (el sitio de análisis) ----
+    b = '../'
     mini_b = ''.join(f'<div><span>{esc(e["nombre"])}</span>{stars(e["calificacion"])}</div>' for e in brokers)
     mini_p = ''.join(f'<div><span>{esc(e["nombre"])}</span><span style="color:#ff8191;font-size:12px">{esc(e["estado"].split(" ·")[0])}</span></div>' for e in peligro[:3])
     home = f'''<main class="nx">
@@ -376,10 +376,10 @@ def build():
 <a class="route r-brokers rv" href="{b}brokers/" data-tilt><span class="go">{ICON["arrow"]}</span><span class="ico">{ICON["broker"]}</span><h3>Explorar brokers</h3><p>Descubre y compara plataformas donde he operado con dinero real.</p><div class="mini">{mini_b}</div><span class="stat">{len(brokers)} ANALIZADOS</span></a>
 <a class="route r-fondeo rv" href="{b}fondeo/" data-tilt><span class="go">{ICON["arrow"]}</span><span class="ico">{ICON["fondeo"]}</span><h3>Empresas de fondeo</h3><p>Evaluaciones, condiciones y mi experiencia con cuentas financiadas.</p><span class="stat">{len(fondeo)} EN CATÁLOGO</span></a>
 <a class="route r-peligro rv" href="{b}zona-de-peligro/" data-tilt><span class="pulse" aria-hidden="true"></span><span class="go">{ICON["arrow"]}</span><span class="ico">{ICON["peligro"]}</span><h3>Zona de peligro</h3><p>Empresas con incumplimientos documentados, alertas y riesgos.</p><div class="mini">{mini_p}</div><span class="stat">{len(peligro)} ALERTAS</span></a>
-<a class="route r-aprende rv" href="{b}contenido/" data-tilt><span class="go">{ICON["arrow"]}</span><span class="ico">{ICON["aprende"]}</span><h3>Aprende y mejora</h3><p>Guías, experiencias, psicología del trading y el curso que viene.</p></a>
+<a class="route r-aprende rv" href="{b}contenido/" data-tilt><span class="go">{ICON["arrow"]}</span><span class="ico">{ICON["aprende"]}</span><h3>Aprende y mejora</h3><p>Guías, experiencias, psicología del trading y el podcast.</p></a>
 <a class="route r-libro rv" href="{b}libro/" data-tilt><span class="go">{ICON["arrow"]}</span><span class="ico">{ICON["libro"]}</span><h3>Mi libro</h3><p>La Bitácora Rota y Una Promesa: de $1,70 en mi cuenta al camino de regreso.</p></a>
-<a class="route r-apps rv" href="{b}aplicaciones/" data-tilt><span class="go">{ICON["arrow"]}</span><span class="ico">{ICON["apps"]}</span><h3>Aplicaciones</h3><p>BitacoraNetBot, RABOTE y las herramientas que estoy creando.</p></a>
-<a class="route r-comunidad rv" href="{b}comunidad/" data-tilt><span class="go">{ICON["arrow"]}</span><span class="ico">{ICON["comunidad"]}</span><h3>Comunidad</h3><p>Acompáñame en redes y entérate primero de cada alerta.</p></a>
+<a class="route r-apps rv" href="{b}aplicaciones/" data-tilt><span class="go">{ICON["arrow"]}</span><span class="ico">{ICON["apps"]}</span><h3>Aplicaciones</h3><p>RABOTE, Bitácora Trader y las herramientas que estoy creando.</p></a>
+<a class="route r-comunidad rv" href="https://comunidad.networkedasociados.com/" data-tilt><span class="go">{ICON["arrow"]}</span><span class="ico">{ICON["comunidad"]}</span><h3>Comunidad Networked</h3><p>Psicotrading, el curso, la plantilla NRZ y el equipo. Regístrate para usar las herramientas.</p></a>
 </div></section>
 
 <section class="nx-wrap sec sec-brokers" style="padding-top:0">
@@ -394,7 +394,7 @@ def build():
 
 <section class="nx-wrap sec sec-contenido" style="padding-top:0">
 <div class="head"><div><span class="eyebrow">Recomendado</span><h2>Para leer con calma</h2></div><a class="more" href="{b}contenido/">Todo el contenido</a></div>
-<div class="feat">{post_card(PAGI["/2026/03/el-libro-que-resume-4-anos-enfrentando.html"], b, True)}<div style="display:grid;gap:16px">{post_card(PAGI["/2026/03/cachetadas de verdad.html"], b)}{post_card(PAGI["/2026/08/bitacoranetbot.html"], b)}</div></div></section>
+<div class="feat">{post_card(PAGI["/2026/03/el-libro-que-resume-4-anos-enfrentando.html"], b, True)}<div style="display:grid;gap:16px">{post_card(PAGI["/2026/03/cachetadas de verdad.html"], b)}{post_card(PAGI["/2026/11/plantilla-nrz.html"], b)}</div></div></section>
 
 <section class="nx-wrap sec" style="padding-top:0">
 <div class="head"><div><span class="eyebrow">En video</span><h2>Mira los análisis</h2></div><a class="more" href="{R["youtube"]}">Canal de YouTube</a></div>
@@ -404,9 +404,38 @@ def build():
 <section class="nx-wrap sec" style="padding-top:0">{follow_box(b)}</section>
 </main>'''
     ld = [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "NetworkedAsociados", "url": DOM + '/', "inLanguage": "es"}]
-    write('/index.html', layout('/index.html', 'NetworkedAsociados | Análisis de brokers, fondeo y alertas de riesgo',
+    write('/inicio/index.html', layout('/inicio/index.html', 'Análisis de brokers, fondeo y alertas de riesgo | NetworkedAsociados',
         'Análisis reales de brokers y empresas de fondeo, alertas de riesgo y educación para traders. Experiencia documentada por John Hansen Silva Peña.',
-        home, cur='inicio', ld=ld)); sitemap.append(('/', date.today().isoformat()))
+        home, cur='inicio', ld=ld)); sitemap.append(('/inicio/', date.today().isoformat()))
+
+    # ---- portada: dos puertas (comunidad y sitio) ----
+    b = './'
+    rat = ''.join(f'<li><span>{esc(e["nombre"])}</span><b>{e["calificacion"]:g}/5</b></li>' for e in sorted(brokers + fondeo, key=lambda e: -(e.get("calificacion") or 0))[:4])
+    land = f'''<main class="nx lp">
+<section class="lp-hero"><canvas class="nx-net" aria-hidden="true"></canvas><div class="nx-wrap">
+<div class="lp-head"><img src="{b}assets/logo.png" alt="" width="64" height="64"><div><p class="lp-name">Networked Asociados</p><p class="lp-slogan">{CFG["eslogan"]}</p></div></div>
+<div class="lp-doors">
+<a class="lp-door lp-com" href="__CU__">
+<span class="lp-kick">Comunidad Networked</span>
+<h1>Entrena tu mente.<br>Opera con disciplina.</h1>
+<p>Una comunidad de traders enfocada en el psicotrading, con las herramientas para mejorar cada día.</p>
+<ul class="lp-feat"><li>Chats del equipo, sin WhatsApp</li><li>Entradas en vivo con la plantilla NRZ</li><li>Nivel de entradas del 1 al 10, calificado por la comunidad</li><li>Curso de índices sintéticos</li><li>Chequeo de psicología antes de operar</li></ul>
+<span class="btn b-acc lp-cta">Entrar a la comunidad {ICON["arrow"]}</span>
+<small>Las herramientas requieren registro. Nunca prometemos ganancias.</small>
+</a>
+<a class="lp-door lp-site" href="{b}inicio/">
+<span class="lp-kick">Análisis y alertas</span>
+<h2>Antes de depositar, infórmate.</h2>
+<p>Brokers y empresas de fondeo probados con dinero real, la Zona de peligro, mi libro y mis proyectos.</p>
+<ul class="lp-rat">{rat}<li class="bad"><span>Zona de peligro</span><b>{len(peligro)} alertas</b></li></ul>
+<span class="btn b-ghost lp-cta">Ver los análisis {ICON["arrow"]}</span>
+</a>
+</div></div></section>
+<section class="nx-wrap sec" style="padding-top:0">{follow_box(b)}</section>
+</main>'''.replace('__CU__', CFG.get('comunidad', 'https://comunidad.networkedasociados.com/'))
+    write('/index.html', layout('/index.html', 'NetworkedAsociados | Comunidad de psicotrading y análisis de brokers',
+        'Comunidad Networked: psicotrading y herramientas para traders. Además, análisis reales de brokers, empresas de fondeo y alertas de riesgo.',
+        land, cur='', ld=ld)); sitemap.append(('/', date.today().isoformat()))
 
     # ---- brokers ----
     def hub_catalog(out, sec, items, h1, lead, extra_html, cur, desc):
@@ -464,90 +493,20 @@ def build():
     # ---- contenido (aprende) ----
     out = '/contenido/index.html'; b = rel(out)
     learn = [p for p in contenido if p['seccion'] in ('contenido', 'libro', 'apps') and p['ruta'] != '/p/contenido-de-valor.html']
-    body = f'''<main class="nx">{shead(b, "contenido", "Aprende y mejora", "El curso gratuito está en camino. Mientras tanto, aquí tienes el podcast, el libro y las herramientas para trabajar tu proceso.", [("Inicio", ""), ("Contenido", None)])}
+    body = f'''<main class="nx">{shead(b, "contenido", "Aprende y mejora", "El podcast, el libro y lo que he escrito para trabajar tu proceso como trader.", [("Inicio", ""), ("Contenido", None)])}
 <section class="nx-wrap sec">
 <div class="course rv"><canvas class="nx-net" aria-hidden="true"></canvas>
-<div class="c-in"><div class="c-l"><span class="c-badge"><i></i>Próximamente</span>
-<h2>Curso de trading gratuito</h2>
-<p class="lead">No será un curso más. Será el mismo proceso real que llevo documentando durante años, explicado paso a paso para que puedas entenderlo y aplicarlo.</p>
-<div class="c-state"><span>Estado</span><b>En preparación</b><span>Precio</span><b>Gratis</b></div>
-<div class="a-btns"><a class="btn b-wa" href="{R["canal_whatsapp"]}" target="_blank" rel="noopener">Avísame por WhatsApp</a><a class="btn b-tg" href="{R["canal_telegram"]}" target="_blank" rel="noopener">Avísame por Telegram</a><a class="btn b-acc" href="{b}curso/">Ver el temario</a></div></div>
-<div class="c-r">{"".join(f'<a class="c-mod" href="{b}curso/"><span>{m["numero"]:02d}</span><div><b>{esc(m["titulo"])}</b><p>{len(m["lecciones"])} {"video" if len(m["lecciones"]) == 1 else "videos"} · PDF y evaluación</p></div></a>' for m in D("curso.json")["modulos"][:3])}<a class="c-more" href="{b}curso/">+ 7 módulos más · ver temario completo →</a></div></div></div></section>
-<section class="nx-wrap sec" style="padding-top:0"><div class="head"><div><span class="eyebrow">Mientras tanto</span><h2>Aprende con lo que ya está listo</h2><p class="lead">Podcast, libro y herramientas para trabajar tu psicología y tu disciplina.</p></div></div>
+<div class="c-in"><div class="c-l"><span class="c-badge"><i></i>En la comunidad</span>
+<h2>El curso vive en la Comunidad Networked</h2>
+<p class="lead">El curso de índices sintéticos, la plantilla NRZ y las herramientas de psicotrading ahora están en la comunidad. Regístrate para usarlos.</p>
+<div class="a-btns"><a class="btn b-acc" href="https://comunidad.networkedasociados.com/">Ir a la comunidad</a><a class="btn b-ghost" href="{R["youtube"]}" target="_blank" rel="noopener">Videos en YouTube</a></div></div></div></div></section>
+<section class="nx-wrap sec" style="padding-top:0"><div class="head"><div><span class="eyebrow">Contenido</span><h2>Para leer y escuchar</h2><p class="lead">Podcast, libro y herramientas para trabajar tu psicología y tu disciplina.</p></div></div>
 <div class="cards">{"".join(post_card(p, b) for p in learn)}</div></section>
 <section class="nx-wrap sec" style="padding-top:0"><div class="fixcta"><p><b style="color:var(--fg)">¿Buscas análisis de empresas?</b> Están en su propia sección, con calificación y nivel de riesgo.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn b-ghost b-sm" href="{b}brokers/">Brokers</a><a class="btn b-ghost b-sm" href="{b}fondeo/">Fondeo</a><a class="btn b-ghost b-sm" href="{b}zona-de-peligro/">Zona de peligro</a></div></div></section>
-<section class="nx-wrap sec" style="padding-top:0">{follow_box(b, "Entérate primero cuando salga el curso")}</section></main>'''
-    write(out, layout(out, 'Aprende trading: curso gratuito, podcast y libro | NetworkedAsociados',
-        'Curso de trading gratuito (próximamente), el podcast Cachetadas de Verdad, el libro La Bitácora Rota y herramientas para tu disciplina como trader.', body, sec='sec-contenido', cur='contenido',
+<section class="nx-wrap sec" style="padding-top:0">{follow_box(b)}</section></main>'''
+    write(out, layout(out, 'Aprende: podcast, libro y psicotrading | NetworkedAsociados',
+        'El podcast Cachetadas de Verdad, el libro La Bitácora Rota y contenido de psicotrading para tu disciplina como trader.', body, sec='sec-contenido', cur='contenido',
         ld=[crumbs_ld([("Inicio", ""), ("Contenido", None)])])); sitemap.append(('/contenido/', date.today().isoformat()))
-
-    # ---- curso ----
-    out = '/curso/index.html'; b = rel(out)
-    C = D('curso.json')
-    def yid(u):
-        m = re.search(r'(?:youtu\.be/|v=|embed/|shorts/|live/)([\w-]{11})', u or '')
-        return m.group(1) if m else ''
-    def res(u):
-        if not u: return ''
-        if u.startswith('http'): return u
-        if u.startswith('/'): return b + u.lstrip('/')
-        return b + 'assets/curso/' + u
-    def chip(kind, label, href, icon):
-        if not href: return f'<span class="rc off" title="Próximamente">{icon}<span>{label}</span><em>Próximamente</em></span>'
-        ext = ' target="_blank" rel="noopener"' if href.startswith('http') else ''
-        return f'<a class="rc on rc-{kind}" href="{esc(href)}"{ext}>{icon}<span>{label}</span><em>Abrir</em></a>'
-    I_V = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
-    I_P = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>'
-    I_E = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>'
-    total = sum(len(m['lecciones']) for m in C['modulos'])
-    ready = sum(1 for m in C['modulos'] for l in m['lecciones'] if yid(l['video']))
-    mods_html = ''
-    for m in C['modulos']:
-        lrows = ''; mready = 0
-        for l in m['lecciones']:
-            v = yid(l['video']); mready += 1 if v else 0
-            pdf, ev = res(l['pdf']), res(l['evaluacion'])
-            st = '<span class="ls ok">Disponible</span>' if v else '<span class="ls soon">Próximamente</span>'
-            player = f'<div class="lplayer" hidden>{yt(v, "Lección " + l["numero"] + ": " + l["titulo"])}</div>' if v else ''
-            vbtn = (f'<button class="rc on rc-video" data-play>{I_V}<span>Video</span><em>Ver ahora</em></button>' if v
-                    else chip('video', 'Video', '', I_V))
-            lrows += f'''<li class="lesson{" ready" if v else ""}" id="l{l["numero"].replace(".", "-")}" data-lesson="{l["numero"]}">
-<div class="lhead"><span class="ln">{l["numero"]}</span><div class="lt"><h4>{esc(l["titulo"])}</h4><small>⏱ {esc(l["duracion"])}</small></div>{st}
-{f'<label class="seen" title="Marcar como vista"><input type="checkbox" data-seen="{l["numero"]}"><span>Vista</span></label>' if v else ''}</div>
-<div class="lres">{vbtn}{chip("pdf", "PDF", pdf, I_P)}{chip("eval", "Evaluación", ev, I_E)}</div>{player}</li>'''
-        n = len(m['lecciones'])
-        mods_html += f'''<details class="mod rv"{" open" if m["numero"] == 1 else ""}><summary><span class="mn">{m["numero"]:02d}</span><span class="mt"><small>Módulo {m["numero"]}</small><b>{esc(m["titulo"])}</b></span>
-<span class="mc">{mready}/{n} <small>{"video" if n == 1 else "videos"}</small></span><span class="mx" aria-hidden="true"></span></summary><ol class="lessons">{lrows}</ol></details>'''
-    tools = ''
-    for t in C['herramientas']:
-        h = res(t['enlace'])
-        btn = (f'<a class="btn b-acc b-sm" href="{esc(h)}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{"Abrir" if t["tipo"] in ("App", "Calculadora") else "Descargar"}</a>'
-               if h else '<span class="btn b-ghost b-sm is-off">Próximamente</span>')
-        tools += f'<div class="tool rv{"" if h else " off"}"><span class="tt">{esc(t["tipo"])}</span><h3>{esc(t["nombre"])}</h3><p>{esc(t["descripcion"])}</p>{btn}</div>'
-    first = next((f'#l{l["numero"].replace(".", "-")}' for m in C['modulos'] for l in m['lecciones'] if yid(l['video'])), '#modulos')
-    body = f'''<main class="nx">
-<section class="shead cur-hero"><canvas class="nx-net" aria-hidden="true"></canvas><div class="nx-wrap">
-{crumbs_html(b, [("Inicio", ""), ("Contenido", "contenido/"), ("Curso", None)])}
-<span class="c-badge" style="margin-top:22px"><i></i>{"Nuevas lecciones cada semana" if ready else "Próximamente"}</span>
-<h1>{esc(C["titulo"])}</h1><p class="lead">{esc(C["subtitulo"])}. El proceso real que llevo años documentando, explicado paso a paso.</p>
-<div class="cur-stats"><div><b>{len(C["modulos"])}</b><span>Módulos</span></div><div><b>{total}</b><span>Videos</span></div><div><b>{ready}/{total}</b><span>Publicados</span></div><div><b>$0</b><span>Gratis</span></div></div>
-<div class="cur-prog" data-total="{ready}"><div class="bar"><i style="--w:{(ready / total * 100) if total else 0:.0f}%"></i><u></u></div><p><span data-prog>Publicado: {ready} de {total} lecciones.</span></p></div>
-<div class="a-btns">{f'<a class="btn b-acc" href="{first}">Empezar el curso</a>' if ready else ""}<a class="btn b-wa" href="{R["canal_whatsapp"]}" target="_blank" rel="noopener">Avísame de cada lección</a><a class="btn b-ghost" href="{R["youtube"]}" target="_blank" rel="noopener">Ver en YouTube</a></div>
-</div></section>
-<section class="nx-wrap sec" style="padding-top:28px">
-<div class="tabs" role="tablist" aria-label="Secciones del curso"><button role="tab" aria-selected="true" aria-controls="modulos" data-tab="modulos">📚 Módulos</button><button role="tab" aria-selected="false" aria-controls="herramientas" data-tab="herramientas">🧰 Herramientas</button></div>
-<div id="modulos" role="tabpanel" class="tabpanel"><div class="mods">{mods_html}</div></div>
-<div id="herramientas" role="tabpanel" class="tabpanel" hidden><p class="lead" style="margin-bottom:18px">Plantillas, calculadoras y recursos para descargar y usar mientras haces el curso.</p><div class="tools">{tools}</div></div>
-</section>
-<section class="nx-wrap sec" style="padding-top:0"><div class="fixcta"><p>Este curso es educativo. No es asesoría financiera ni garantiza resultados: el trading con índices sintéticos implica riesgo y puedes perder dinero.</p><a class="btn b-ghost b-sm" href="{b}legal/condiciones.html">Condiciones</a></div></section>
-<section class="nx-wrap sec" style="padding-top:0">{follow_box(b, "No te pierdas ninguna lección", "Te aviso en el canal cada vez que publique un video nuevo del curso.")}</section></main>'''
-    ld = [crumbs_ld([("Inicio", ""), ("Contenido", "contenido/"), ("Curso", None)]),
-          {"@context": "https://schema.org", "@type": "Course", "name": C["titulo"], "description": C["subtitulo"] + ". Curso gratuito de NetworkedAsociados.",
-           "inLanguage": "es", "isAccessibleForFree": True, "provider": {"@type": "Organization", "name": "NetworkedAsociados", "sameAs": DOM + '/'}}]
-    write(out, layout(out, 'Curso gratis de trading de índices sintéticos | NetworkedAsociados',
-        'Curso gratuito de trading de índices sintéticos: 10 módulos y 20 videos con PDF y evaluación. Análisis técnico, gestión de riesgo, psicología y estrategia.',
-        body, sec='sec-contenido', cur='contenido', ld=ld)); sitemap.append(('/curso/', date.today().isoformat()))
-    index.append(dict(t='Curso de trading de índices sintéticos', s='Curso', d='10 módulos, 20 videos, PDF y evaluaciones. Gratis.', k='curso indices sinteticos gratis aprender', u='curso/', f=True))
 
     # ---- libro ----
     out = '/libro/index.html'; b = rel(out)
@@ -593,7 +552,7 @@ def build():
 <section class="nx-wrap sec"><div class="apps">{"".join(app(a) for a in APPS)}</div></section>
 <section class="nx-wrap sec" style="padding-top:0">{follow_box(b, "Sigue la evolución de cada proyecto")}</section></main>'''
     write(out, layout(out, 'Aplicaciones y proyectos digitales | NetworkedAsociados',
-        'BitacoraNetBot, RABOTE y NetworkedAPP: las herramientas y proyectos digitales de NetworkedAsociados.', body, sec='sec-apps', cur='apps',
+        'RABOTE, Bitácora Trader y NetworkedAPP: las herramientas y proyectos digitales de NetworkedAsociados.', body, sec='sec-apps', cur='apps',
         ld=[crumbs_ld([("Inicio", ""), ("Aplicaciones", None)])])); sitemap.append(('/aplicaciones/', date.today().isoformat()))
 
     # ---- comunidad ----
@@ -732,8 +691,8 @@ def build():
 
     # redirecciones (las URL viejas apuntan a la nueva ubicación)
     for old, new in REDIR.items():
-        b = rel(old); target = b + new.lstrip('/')
-        write(old, f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Redirigiendo…</title><link rel="canonical" href="{DOM}{new}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={target}"></head><body><p>Esta página se movió. <a href="{target}">Continuar</a>.</p><script>location.replace("{target}")</script></body></html>')
+        b = rel(old); target = new if new.startswith('http') else b + new.lstrip('/')
+        write(old, f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Redirigiendo…</title><link rel="canonical" href="{new if new.startswith('http') else DOM + new}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={target}"></head><body><p>Esta página se movió. <a href="{target}">Continuar</a>.</p><script>location.replace("{target}")</script></body></html>')
 
     # 404
     body = f'''<main class="nx"><section class="shead"><canvas class="nx-net" aria-hidden="true"></canvas><div class="nx-wrap" style="padding-block:80px">

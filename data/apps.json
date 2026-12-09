@@ -26,19 +26,6 @@
     "enlace_texto": "Entrar a Bitácora Trader"
   },
   {
-    "nombre": "BitacoraNetBot",
-    "estado": "Disponible",
-    "tipo": "Bot de Telegram",
-    "descripcion": "Trading journal inteligente dentro de Telegram: registra cada operación, mide tu racha y genera informes de tu proceso.",
-    "funciones": [
-      "Registro de operaciones",
-      "Rachas y rangos de progreso",
-      "Más de 9 informes"
-    ],
-    "enlace": "/2026/08/bitacoranetbot.html",
-    "enlace_texto": "Conocer BitacoraNetBot"
-  },
-  {
     "nombre": "RABOTE",
     "estado": "En pruebas",
     "tipo": "Juego móvil",
