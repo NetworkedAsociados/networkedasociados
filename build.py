@@ -52,7 +52,7 @@ ICON = {
  'menu': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
 }
 
-NAV = [('inicio/', 'Inicio', 'inicio'), ('brokers/', 'Brokers', 'brokers'), ('fondeo/', 'Fondeo', 'fondeo'),
+NAV = [('', 'Inicio', 'inicio'), ('brokers/', 'Brokers', 'brokers'), ('fondeo/', 'Fondeo', 'fondeo'),
        ('zona-de-peligro/', 'Zona de peligro', 'peligro'), ('contenido/', 'Contenido', 'contenido'),
        ('libro/', 'Mi libro', 'libro'), ('aplicaciones/', 'Aplicaciones', 'apps'), ('p/sobre-mi.html', 'Sobre mí', 'sobre')]
 NAVSUB = {'brokers': 'Análisis y opiniones', 'fondeo': 'Cuentas financiadas', 'peligro': 'Alertas y riesgos',
@@ -348,20 +348,36 @@ def build():
     contenido = sorted(PAGS, key=lambda p: p['publicado'], reverse=True)
     best = max([e for e in brokers if e.get('calificacion')], key=lambda e: e['calificacion'])
 
-    # ---- inicio (el sitio de análisis) ----
-    b = '../'
+    # ---- inicio ----
+    b = './'
     mini_b = ''.join(f'<div><span>{esc(e["nombre"])}</span>{stars(e["calificacion"])}</div>' for e in brokers)
     mini_p = ''.join(f'<div><span>{esc(e["nombre"])}</span><span style="color:#ff8191;font-size:12px">{esc(e["estado"].split(" ·")[0])}</span></div>' for e in peligro[:3])
     home = f'''<main class="nx">
 <section class="hero"><canvas class="nx-net" aria-hidden="true"></canvas>
 <div class="nx-glow" style="width:520px;height:520px;right:-120px;top:-160px;background:rgba(47,123,255,.25)"></div>
 <div class="nx-wrap">
-<div><span class="eyebrow">Hola, soy John · NetworkedAsociados</span>
+<div class="aud">
+<div class="aud-tabs" role="tablist" aria-label="¿Qué buscas?"><button role="tab" aria-selected="true" data-aud="visita">Quiero revisar empresas</button><button role="tab" aria-selected="false" data-aud="equipo">Soy del equipo</button></div>
+<div class="aud-pane" data-pane="visita">
+<span class="eyebrow">Hola, soy John · NetworkedAsociados</span>
 <h1>Tu próxima decisión empieza con <em>mejor información.</em></h1>
 <p class="slogan">{CFG["eslogan"]}.</p>
-<p class="lead">Pruebo brokers y empresas de fondeo con mi propio dinero y te cuento lo que pasa: quién paga, quién no y qué vigilar. Investigación, experiencias reales y herramientas para tu camino como trader.</p>
+<p class="lead">Pruebo brokers y empresas de fondeo con mi propio dinero y te cuento lo que pasa: quién paga, quién no y qué vigilar.</p>
 <button class="bigsearch" data-search aria-label="Buscar en el sitio">{ICON["search"]}<span>¿Qué empresa estás evaluando?</span><b>Buscar</b></button>
 <div class="quick"><a href="{b}brokers/">Mejores brokers</a><a href="{b}zona-de-peligro/">¿Es estafa?</a><a href="{b}fondeo/">Cuentas de fondeo</a><a href="{b}libro/">Mi libro</a></div>
+</div>
+<div class="aud-pane" data-pane="equipo" hidden>
+<span class="eyebrow">Equipo Networked</span>
+<h1>Bienvenido de vuelta, <em>trader.</em></h1>
+<p class="lead">Tus herramientas, el curso y la comunidad, en un solo lugar. Para usarlas, entra con tu cuenta de la comunidad.</p>
+<div class="team-grid">
+<a class="tg" href="https://comunidad.networkedasociados.com/"><b>Comunidad</b><span>Chats, entradas en vivo y tu nivel</span></a>
+<a class="tg" href="https://comunidad.networkedasociados.com/"><b>Curso</b><span>Índices sintéticos, módulo a módulo</span></a>
+<a class="tg" href="{b}2026/11/plantilla-nrz.html"><b>Plantilla NRZ</b><span>Cómo funciona y tu clave</span></a>
+<a class="tg" href="{b}2026/06/bridgeprofirm.html"><b>Beneficios</b><span>15% en ProFirm: NETWORKEDVIP</span></a>
+</div>
+<a class="btn b-acc team-cta" href="https://comunidad.networkedasociados.com/">Entrar a la comunidad {ICON["arrow"]}</a>
+</div>
 </div>
 <div class="emblem" aria-hidden="true"><span class="orbit"><i></i></span><span class="orbit o2"><i></i></span>
 <img src="{b}assets/logo.png" alt="" width="360" height="360">
@@ -404,38 +420,9 @@ def build():
 <section class="nx-wrap sec" style="padding-top:0">{follow_box(b)}</section>
 </main>'''
     ld = [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "NetworkedAsociados", "url": DOM + '/', "inLanguage": "es"}]
-    write('/inicio/index.html', layout('/inicio/index.html', 'Análisis de brokers, fondeo y alertas de riesgo | NetworkedAsociados',
+    write('/index.html', layout('/index.html', 'NetworkedAsociados | Análisis de brokers, fondeo y la Comunidad Networked',
         'Análisis reales de brokers y empresas de fondeo, alertas de riesgo y educación para traders. Experiencia documentada por John Hansen Silva Peña.',
-        home, cur='inicio', ld=ld)); sitemap.append(('/inicio/', date.today().isoformat()))
-
-    # ---- portada: dos puertas (comunidad y sitio) ----
-    b = './'
-    rat = ''.join(f'<li><span>{esc(e["nombre"])}</span><b>{e["calificacion"]:g}/5</b></li>' for e in sorted(brokers + fondeo, key=lambda e: -(e.get("calificacion") or 0))[:4])
-    land = f'''<main class="nx lp">
-<section class="lp-hero"><canvas class="nx-net" aria-hidden="true"></canvas><div class="nx-wrap">
-<div class="lp-head"><img src="{b}assets/logo.png" alt="" width="64" height="64"><div><p class="lp-name">Networked Asociados</p><p class="lp-slogan">{CFG["eslogan"]}</p></div></div>
-<div class="lp-doors">
-<a class="lp-door lp-com" href="__CU__">
-<span class="lp-kick">Comunidad Networked</span>
-<h1>Entrena tu mente.<br>Opera con disciplina.</h1>
-<p>Una comunidad de traders enfocada en el psicotrading, con las herramientas para mejorar cada día.</p>
-<ul class="lp-feat"><li>Chats del equipo, sin WhatsApp</li><li>Entradas en vivo con la plantilla NRZ</li><li>Nivel de entradas del 1 al 10, calificado por la comunidad</li><li>Curso de índices sintéticos</li><li>Chequeo de psicología antes de operar</li></ul>
-<span class="btn b-acc lp-cta">Entrar a la comunidad {ICON["arrow"]}</span>
-<small>Las herramientas requieren registro. Nunca prometemos ganancias.</small>
-</a>
-<a class="lp-door lp-site" href="{b}inicio/">
-<span class="lp-kick">Análisis y alertas</span>
-<h2>Antes de depositar, infórmate.</h2>
-<p>Brokers y empresas de fondeo probados con dinero real, la Zona de peligro, mi libro y mis proyectos.</p>
-<ul class="lp-rat">{rat}<li class="bad"><span>Zona de peligro</span><b>{len(peligro)} alertas</b></li></ul>
-<span class="btn b-ghost lp-cta">Ver los análisis {ICON["arrow"]}</span>
-</a>
-</div></div></section>
-<section class="nx-wrap sec" style="padding-top:0">{follow_box(b)}</section>
-</main>'''.replace('__CU__', CFG.get('comunidad', 'https://comunidad.networkedasociados.com/'))
-    write('/index.html', layout('/index.html', 'NetworkedAsociados | Comunidad de psicotrading y análisis de brokers',
-        'Comunidad Networked: psicotrading y herramientas para traders. Además, análisis reales de brokers, empresas de fondeo y alertas de riesgo.',
-        land, cur='', ld=ld)); sitemap.append(('/', date.today().isoformat()))
+        home, cur='inicio', ld=ld)); sitemap.append(('/', date.today().isoformat()))
 
     # ---- brokers ----
     def hub_catalog(out, sec, items, h1, lead, extra_html, cur, desc):

@@ -301,4 +301,17 @@
   }
   boxes.forEach(function (c) { c.addEventListener('change', function () { if (c.checked) seen[c.dataset.seen] = 1; else delete seen[c.dataset.seen]; try { localStorage.setItem(seenKey, JSON.stringify(seen)); } catch (e) {} updSeen(); }); });
   if (boxes.length) updSeen();
+
+  /* ---------- inicio: dos públicos ---------- */
+  var audBtns = document.querySelectorAll('[data-aud]');
+  function setAud(k) {
+    audBtns.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.aud === k); });
+    document.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.dataset.pane !== k; });
+    try { localStorage.setItem('nx-aud', k); } catch (e) {}
+  }
+  if (audBtns.length) {
+    audBtns.forEach(function (b) { b.addEventListener('click', function () { setAud(b.dataset.aud); }); });
+    var saved = null; try { saved = localStorage.getItem('nx-aud'); } catch (e) {}
+    if (location.hash === '#equipo' || saved === 'equipo') setAud('equipo');
+  }
 })();
