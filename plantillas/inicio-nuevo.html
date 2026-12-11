@@ -3,11 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Networked Asociados · vista previa del nuevo inicio</title>
-<meta name="description" content="Vista previa del nuevo inicio de Networked Asociados: educación, investigación y tecnología para traders.">
-<meta name="robots" content="noindex,nofollow">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+__ROBOTS____CANONICAL__<meta property="og:type" content="website">
+<meta property="og:site_name" content="Networked Asociados">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__OGURL__">
+<meta property="og:image" content="__OGIMG__">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Networked Asociados con la frase: El trading va más allá de operar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__TITLE__">
+<meta name="twitter:description" content="__DESC__">
+<meta name="twitter:image" content="__OGIMG__">
 <meta name="theme-color" content="#04070D">
-<link rel="icon" href="../assets/logo.png" type="image/png">
+<link rel="icon" href="__BASE__assets/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -87,6 +100,18 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 .nx-prod>.nx-card>.nx-ico,.nx-incl>.nx-card>.nx-ico{color:var(--ac,#7FB0FF)!important;background:linear-gradient(135deg,rgba(var(--ab,47,123,255),.26),rgba(var(--ab,47,123,255),.06))!important;border-color:rgba(var(--ab,47,123,255),.5)!important}
 .nx-prod>.nx-card>div:nth-of-type(1),.nx-incl>.nx-card>div:nth-of-type(1){color:var(--ac,#EEF3FC)}
 .nx-prod>.nx-card::before,.nx-incl>.nx-card::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(var(--ab,92,200,255),.2),transparent 62%)}
+.nx-menu{display:flex;align-items:center;gap:4px 26px;flex-wrap:wrap}
+.nx-burger{display:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:10px;border:1px solid #2A3A5E;background:rgba(12,19,34,.7);color:#EEF3FC;cursor:pointer}
+@media (max-width:860px){.nx-burger{display:inline-flex}.nx-menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 14px}.nx-menu[data-open="true"]{display:flex}.nx-menu .nx-nav{padding:14px 4px;font-size:17px;border-bottom:1px solid #18233A}.nx-menu .nx-nav::after{display:none}.nx-menu .nx-btn{margin-top:14px;justify-content:center}}
+@media (max-width:860px){.nx-top>div{padding-left:16px!important;padding-right:16px!important}}
+@media (max-width:520px){.nx-top>div>a>span{font-size:15px!important;letter-spacing:.04em!important}.nx-wa{padding:0;width:54px;height:54px;justify-content:center}.nx-wa span{display:none}}
+.nx-gold{border:1px solid rgba(200,160,74,.8);background:rgba(200,160,74,.10);color:#E8CF9A}
+.nx-gold:hover{border-color:#E8CF9A;color:#E8CF9A;box-shadow:0 0 28px -8px rgba(200,160,74,.8)}
+.nx-wa{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:999px;background:#1FAF5A;color:#04170C;font-weight:700;text-decoration:none;box-shadow:0 14px 40px -12px rgba(31,175,90,.9);transition:transform .2s}
+.nx-wa:hover{color:#04170C;transform:translate3d(0,-2px,0)}
+.nx-faq{border-top:0}
+.nx-resumen{display:none}
+@media (max-width:760px){.nx-resumen{display:block}.nx-more[data-open="false"]{display:none}}
 .nx-photo img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .nx-photo:hover img{transform:scale(1.04)}
 .nx-ticker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
@@ -94,25 +119,28 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 .nx-ticker:hover .nx-track{animation-play-state:paused}
 .nx-beam{height:1px;background:#18233A linear-gradient(90deg,transparent,#2F7BFF,#5CC8FF,transparent) no-repeat;background-size:36% 100%;animation:nx-beam 7s linear infinite}
 :focus-visible{outline:2px solid #5CC8FF;outline-offset:3px}
-@media (max-width:860px){.nx-top{position:static!important}}
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.nx-rv{animation:nx-rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 90%}}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div id="nx-app"></div>
-<noscript><div style="max-width: 720px; margin: 0 auto; padding: 48px 24px; color: #EEF3FC; font-family: system-ui, sans-serif"><h1>Networked Asociados</h1><p>Esta página necesita JavaScript para mostrarse. Mientras tanto puedes visitar <a href="../brokers/">los análisis de brokers</a> y <a href="../fondeo/">las empresas de fondeo</a>.</p></div></noscript>
+<noscript><div style="max-width: 720px; margin: 0 auto; padding: 48px 24px; color: #EEF3FC; font-family: system-ui, sans-serif"><h1>Networked Asociados</h1><p>Esta página necesita JavaScript para mostrarse. Mientras tanto puedes visitar <a href="__BASE__brokers/">los análisis de brokers</a> y <a href="__BASE__fondeo/">las empresas de fondeo</a>.</p></div></noscript>
 <template id="nx-tpl">
 <div style="background: #04070D; color: #EEF3FC; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
 
 <div class="nx-top" style="position: sticky; top: 0; z-index: 30; background: rgba(4, 7, 13, 0.8); border-bottom: 1px solid #18233A"><div style="max-width: 1240px; margin: 0 auto; padding: 8px 32px; display: flex; align-items: center; gap: 4px 26px; flex-wrap: wrap">
-<a href="#inicio" style="display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto"><img src="../assets/emblema.png" alt="" style="width: 50px; height: 42px; object-fit: contain"><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.06em; color: #EEF3FC">NETWORKED <span style="font-weight: 400; color: #A3B0C9">ASOCIADOS</span></span></a>
+<a href="#inicio" style="display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto"><img src="__BASE__assets/emblema.png" alt="Logo de Networked Asociados" style="width: 50px; height: 42px; object-fit: contain"><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.06em; color: #EEF3FC">NETWORKED <span style="font-weight: 400; color: #A3B0C9">ASOCIADOS</span></span></a>
+<button type="button" class="nx-burger" aria-label="Abrir o cerrar el menú" aria-expanded="{{ menuOpen }}" data-on-click="{{ toggleMenu }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="nx-menu" data-open="{{ menuOpen }}" data-on-click="{{ closeMenu }}">
 <a class="nx-nav" href="#curso">Aprende gratis</a>
 <a class="nx-nav" href="#investigacion">Investigación</a>
-<a class="nx-nav" href="#precios">Herramientas</a>
+<a class="nx-nav" href="#academia">Herramientas</a>
+<a class="nx-nav" href="#precios">Precios</a>
 <a class="nx-nav" href="#fundador">Sobre Networked</a>
 <a class="nx-nav" href="https://comunidad.networkedasociados.com/">Iniciar sesión</a>
-<a class="nx-btn nx-primary" href="#comunidad" style="padding: 11px 18px; font-size: 15px">Únete al equipo</a>
+<a class="nx-btn nx-primary" href="#equipo" style="padding: 11px 18px; font-size: 15px">Únete al equipo</a>
+</div>
 </div></div>
 
 <div id="inicio" data-on-mousemove="{{ heroMove }}" data-on-mouseleave="{{ heroLeave }}" style="position: relative; overflow: hidden; border-bottom: 1px solid #18233A">
@@ -126,6 +154,7 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 <p class="nx-in" style="margin: 28px 0 0; font-size: 19px; color: #C9D3E6; max-width: 560px; animation-delay: 0.16s">Aprende, investiga, desarrolla tus habilidades y forma parte de un equipo que entiende el trading como un proceso de evolución profesional.</p>
 <div class="nx-in" style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 36px; animation-delay: 0.24s">
 <a class="nx-btn nx-primary" href="#curso" style="padding: 15px 24px">Comenzar a aprender gratis<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="nx-btn nx-gold" href="https://comunidad.networkedasociados.com/test" style="padding: 15px 24px">Hacer el test gratis</a>
 <a class="nx-btn nx-ghost" href="#comunidad" style="padding: 15px 24px">Conoce el equipo Networked</a>
 </div>
 <div class="nx-in" style="margin-top: 52px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); border-top: 1px solid #18233A; animation-delay: 0.32s">
@@ -222,9 +251,25 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 </div>
 </div>
 
-<div style="background: #070C16; border-bottom: 1px solid #18233A"><div class="nx-beam" aria-hidden="true"></div><div id="investigacion" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; scroll-margin-top: 70px">
+<div style="border-top: 1px solid #18233A"><div class="nx-beam" aria-hidden="true"></div><div id="test" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; gap: 56px; flex-wrap: wrap; align-items: center; scroll-margin-top: 70px">
+<div class="nx-rv" style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">02 /</span> Test Psicotrading</p>
+<h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -0.02em">¿Cómo está tu mente de trader?</h2>
+<p style="margin: 20px 0 0; color: #C9D3E6">Haz el Test Psicotrading gratis: 20 preguntas, sin crear cuenta. Te muestra tu nivel en 4 áreas.</p>
+<p style="margin: 14px 0 0; color: #A3B0C9; font-size: 15px">En el sistema PEG, la psicología pesa el 70 %. Por eso el primer paso es saber cómo estás hoy.</p>
+<a class="nx-btn nx-primary" href="https://comunidad.networkedasociados.com/test" style="margin-top: 28px; padding: 15px 24px">Hacer el test gratis<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+<div class="nx-rv" style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 14px">
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px"><span class="nx-ico" style="width: 52px; height: 52px; border-radius: 13px; display: flex; align-items: center; justify-content: center; color: #7FB0FF; background: linear-gradient(135deg, rgba(47, 123, 255, 0.24), rgba(92, 200, 255, 0.08)); border: 1px solid #2A3A5E"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span><div style="margin-top: 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7F8CA8">Área 1</div><div style="margin-top: 6px; font-family: Sora, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Disciplina y plan</div></div>
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px"><span class="nx-ico" style="width: 52px; height: 52px; border-radius: 13px; display: flex; align-items: center; justify-content: center; color: #7FB0FF; background: linear-gradient(135deg, rgba(47, 123, 255, 0.24), rgba(92, 200, 255, 0.08)); border: 1px solid #2A3A5E"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 2.800v5.200c0 4.300-2.900 7.400-7 9-4.100-1.600-7-4.700-7-9V6.300z"/><path d="M9 12l2.200 2.200L15 10.200"/></svg></span><div style="margin-top: 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7F8CA8">Área 2</div><div style="margin-top: 6px; font-family: Sora, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Manejo de la pérdida</div></div>
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px"><span class="nx-ico" style="width: 52px; height: 52px; border-radius: 13px; display: flex; align-items: center; justify-content: center; color: #7FB0FF; background: linear-gradient(135deg, rgba(47, 123, 255, 0.24), rgba(92, 200, 255, 0.08)); border: 1px solid #2A3A5E"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5.500-5.500 4 4L21 7"/><path d="M15 7h6v6"/></svg></span><div style="margin-top: 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7F8CA8">Área 3</div><div style="margin-top: 6px; font-family: Sora, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Codicia y FOMO</div></div>
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px"><span class="nx-ico" style="width: 52px; height: 52px; border-radius: 13px; display: flex; align-items: center; justify-content: center; color: #7FB0FF; background: linear-gradient(135deg, rgba(47, 123, 255, 0.24), rgba(92, 200, 255, 0.08)); border: 1px solid #2A3A5E"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.500h10M7 20.500h10M8 3.500c0 4.500 8 4.500 8 8.500s-8 4-8 8.500M16 3.500c0 4.500-8 4.500-8 8.500s8 4 8 8.500"/></svg></span><div style="margin-top: 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7F8CA8">Área 4</div><div style="margin-top: 6px; font-family: Sora, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25">Paciencia y estrés</div></div>
+</div>
+</div></div>
+
+<div style="background: #070C16; border-top: 1px solid #18233A; border-bottom: 1px solid #18233A"><div class="nx-beam" aria-hidden="true"></div><div id="investigacion" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; scroll-margin-top: 70px">
 <div class="nx-rv" style="display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-end; justify-content: space-between">
-<div style="max-width: 640px"><p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">02 /</span> Centro de investigación</p><h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -0.02em">Antes de depositar, revisa la evidencia.</h2></div>
+<div style="max-width: 640px"><p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">03 /</span> Centro de investigación</p><h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -0.02em">Antes de depositar, revisa la evidencia.</h2></div>
 <p style="margin: 0; color: #A3B0C9; font-size: 15px; max-width: 360px">Las calificaciones no dependen de comisiones. Los enlaces de afiliado van siempre identificados.</p>
 </div>
 <div class="nx-rv" role="group" aria-label="Filtrar empresas" style="margin-top: 40px; display: flex; gap: 10px; flex-wrap: wrap">
@@ -247,7 +292,7 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 
 <div id="peg" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; gap: 56px; flex-wrap: wrap; align-items: center; scroll-margin-top: 70px">
 <div class="nx-rv" style="flex: 1 1 420px; min-width: 0">
-<p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">03 /</span> Sistema Networked PEG</p>
+<p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">04 /</span> Sistema Networked PEG</p>
 <h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -0.02em">Tu resultado empieza antes de abrir el gráfico.</h2>
 <p style="margin: 20px 0 0; color: #C9D3E6">Medimos la evolución de cada trader en tres dimensiones. Las ponderaciones son de referencia y cambian según la etapa de cada persona.</p>
 </div>
@@ -266,12 +311,12 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 <div aria-hidden="true" style="position: absolute; width: 860px; height: 860px; left: -280px; bottom: -480px; border-radius: 50%; background: radial-gradient(circle, rgba(47, 123, 255, 0.26), rgba(47, 123, 255, 0) 62%); animation: nx-drift 18s ease-in-out infinite"></div>
 <div id="comunidad" style="position: relative; max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; gap: 56px; flex-wrap: wrap; align-items: center; scroll-margin-top: 70px">
 <div class="nx-rv" style="flex: 1 1 460px; min-width: 0">
-<p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">04 /</span> Comunidad privada</p>
+<p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">05 /</span> Comunidad privada</p>
 <h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -0.02em">Una decisión de desarrollo, no una compra impulsiva.</h2>
 <p style="margin: 20px 0 0; color: #C9D3E6; max-width: 520px">Acompañamiento, mentoría, sesiones en directo y herramientas de trabajo para quien quiere tomarse el trading como una profesión. No es un grupo de señales.</p>
 <div style="display: flex; gap: 14px 18px; flex-wrap: wrap; align-items: center; margin-top: 32px">
 <a class="nx-btn nx-primary" href="https://comunidad.networkedasociados.com/" style="padding: 15px 24px">Conocer la comunidad<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<span style="color: #A3B0C9; font-size: 15px">199 USD al mes · <a href="#precios" style="color: #7FB0FF; font-weight: 600; text-underline-offset: 3px">ver precios de lanzamiento</a></span>
+<span style="color: #A3B0C9; font-size: 15px">Solo comunidad y mentoría: 199 USD al mes · <a href="#precios" style="color: #7FB0FF; font-weight: 600; text-underline-offset: 3px">ver precios de lanzamiento</a></span>
 </div>
 </div>
 <div class="nx-rv" style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 14px">
@@ -283,11 +328,44 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 </div>
 </div>
 
-<div id="precios" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; scroll-margin-top: 70px">
+<div id="academia" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; scroll-margin-top: 70px">
 <div class="nx-rv" style="display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-end; justify-content: space-between">
-<div style="max-width: 640px"><p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">05 /</span> Productos y precios</p><h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -0.02em">Tu mejor precio está en el largo plazo.</h2></div>
+<div style="max-width: 640px"><p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">06 /</span> La Academia</p><h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -0.02em">La Academia en tu celular.</h2></div>
+<p style="margin: 0; color: #A3B0C9; font-size: 15px; max-width: 380px">Se instala como app en el celular o en el computador, gratis.</p>
+</div>
+<div class="nx-rv" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px 22px">
+<figure style="margin: 0"><div style="border-radius: 14px; overflow: hidden; border: 1px solid #1B2740; background: #080D18; box-shadow: 0 30px 80px -50px #2F7BFF"><img src="__BASE__assets/academia/bitacora.jpg" alt="Pantalla de la bitácora de la Academia: calendario del mes, días de racha y resultado del mes" width="1280" height="596" loading="lazy" style="display: block; width: 100%; height: auto"></div><figcaption style="margin-top: 12px; font-family: Sora, sans-serif; font-weight: 700; font-size: 18px">Bitácora<span style="display: block; margin-top: 2px; font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: 14px; color: #A3B0C9">Tu racha y el resultado de cada día</span></figcaption></figure>
+<figure style="margin: 0"><div style="border-radius: 14px; overflow: hidden; border: 1px solid #1B2740; background: #080D18; box-shadow: 0 30px 80px -50px #2F7BFF"><img src="__BASE__assets/academia/feed-nrz.jpg" alt="Pantalla del Feed Social NRZ de la Academia: compartir entrada, racha y premios del mes" width="1280" height="628" loading="lazy" style="display: block; width: 100%; height: auto"></div><figcaption style="margin-top: 12px; font-family: Sora, sans-serif; font-weight: 700; font-size: 18px">Feed Social NRZ<span style="display: block; margin-top: 2px; font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: 14px; color: #A3B0C9">Entradas compartidas por el equipo</span></figcaption></figure>
+<figure style="margin: 0"><div style="border-radius: 14px; overflow: hidden; border: 1px solid #1B2740; background: #080D18; box-shadow: 0 30px 80px -50px #2F7BFF"><img src="__BASE__assets/academia/chat.jpg" alt="Pantalla del chat de la Academia, con los nombres de los miembros difuminados" width="1280" height="602" loading="lazy" style="display: block; width: 100%; height: auto"></div><figcaption style="margin-top: 12px; font-family: Sora, sans-serif; font-weight: 700; font-size: 18px">Chat del equipo<span style="display: block; margin-top: 2px; font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: 14px; color: #A3B0C9">Anuncios del mentor y chat general</span></figcaption></figure>
+<figure style="margin: 0"><div style="border-radius: 14px; overflow: hidden; border: 1px solid #1B2740; background: #080D18; box-shadow: 0 30px 80px -50px #2F7BFF"><img src="__BASE__assets/academia/programas.jpg" alt="Pantalla de Programas de la Academia: Mentoría y seguimiento, NRZ, Libro y programa de afiliados" width="1280" height="665" loading="lazy" style="display: block; width: 100%; height: auto"></div><figcaption style="margin-top: 12px; font-family: Sora, sans-serif; font-weight: 700; font-size: 18px">Programas<span style="display: block; margin-top: 2px; font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: 14px; color: #A3B0C9">Programas Premium y programa de afiliados</span></figcaption></figure>
+</div>
+</div>
+
+<div style="border-top: 1px solid #18233A; background: #070C16"><div class="nx-beam" aria-hidden="true"></div><div id="equipo" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; scroll-margin-top: 70px">
+<div class="nx-rv" style="display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-end; justify-content: space-between">
+<div style="max-width: 640px"><p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">07 /</span> Cómo entrar al equipo</p><h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -0.02em">Tres pasos para entrar al equipo.</h2></div>
+<p style="margin: 0; color: #C9D3E6; font-size: 16px; max-width: 380px">No es una compra automática: es un equipo con admisión.</p>
+</div>
+<div class="nx-rv" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px">
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 26px 24px"><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: #2F7BFF">1</div><div style="margin-top: 18px; font-family: Sora, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.25">Regístrate gratis</div><p style="margin: 8px 0 0; color: #A3B0C9; font-size: 15px">Crea tu cuenta en la Academia y haz el curso gratuito.</p></div>
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 26px 24px"><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: #2F7BFF">2</div><div style="margin-top: 18px; font-family: Sora, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.25">Presenta el examen de admisión</div><p style="margin: 8px 0 0; color: #A3B0C9; font-size: 15px">El examen no tiene costo.</p></div>
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 26px 24px"><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 44px; line-height: 1; color: #2F7BFF">3</div><div style="margin-top: 18px; font-family: Sora, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.25">Tu mentor te da acceso</div><p style="margin: 8px 0 0; color: #A3B0C9; font-size: 15px">Tu mentor revisa tu solicitud y te da acceso.</p></div>
+</div>
+<div class="nx-rv" style="margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center"><a class="nx-btn nx-primary" href="https://comunidad.networkedasociados.com/" style="padding: 15px 24px">Crear mi cuenta gratis<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="nx-btn nx-ghost" href="#precios" style="padding: 15px 24px">Ver precios</a></div>
+</div></div>
+
+<div style="border-top: 1px solid #18233A"><div id="precios" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; scroll-margin-top: 70px">
+<div class="nx-rv" style="display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-end; justify-content: space-between">
+<div style="max-width: 640px"><p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">08 /</span> Productos y precios</p><h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -0.02em">Tu mejor precio está en el largo plazo.</h2></div>
 <p style="margin: 0; color: #A3B0C9; font-size: 15px; max-width: 420px">Networked Complete reúne comunidad, mentoría, plantilla NRZ y el libro con su sistema de ejercicios. En la campaña de lanzamiento, el descuento crece con la duración del plan y con tu afiliación.</p>
 </div>
+<div class="nx-resumen" style="margin-top: 28px"><div style="padding: 20px; border: 1px solid #1B2740; border-radius: 14px; background: #080D18">
+<p style="margin: 0; color: #C9D3E6"><b style="color: #2FD98F">Gratis:</b> curso, investigación, examen de admisión, registro de perfil y bitácora, y afiliación.</p>
+<p style="margin: 10px 0 0; color: #C9D3E6">Comunidad y mentoría: 199 USD al mes. Plantilla NRZ: 49 USD. Libro y sistema de ejercicios: 25 USD.</p>
+<p style="margin: 10px 0 0; color: #C9D3E6">Networked Complete en campaña de lanzamiento: hasta 60 % de descuento.</p>
+<button type="button" class="nx-pill" aria-expanded="{{ planesOpen }}" data-on-click="{{ togglePlanes }}" style="margin-top: 16px; min-height: 48px; width: 100%; border-radius: 10px; font-size: 16px; font-weight: 600; color: #EEF3FC">{{ planesTxt }}</button>
+</div></div>
+<div class="nx-more" data-open="{{ planesOpen }}">
 <div class="nx-rv" style="margin-top: 44px">
 <h3 style="margin: 0; font-family: Sora, sans-serif; font-size: 26px; letter-spacing: -0.01em">Productos</h3>
 </div>
@@ -303,9 +381,28 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 </div>
 <p class="nx-rv" style="margin: 16px 0 0; color: #A3B0C9; font-size: 14px">Plantilla NRZ: los afiliados elegibles pueden recibir hasta 50% de descuento y, según los rangos y condiciones oficiales del broker, acceso gratuito a la plantilla.</p>
 <div class="nx-rv" style="margin-top: 22px"><div style="display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 18px 22px; border: 1px solid rgba(200, 160, 74, 0.7); border-radius: 14px; background: linear-gradient(135deg, rgba(200, 160, 74, 0.18), rgba(200, 160, 74, 0.04))"><span style="color: #E8CF9A; font-family: Sora, sans-serif; font-weight: 600; font-size: 18px">También puedes comprar uno de los combos actuales.</span><a href="#combos" style="color: #E8CF9A; font-weight: 600; white-space: nowrap; text-underline-offset: 3px; padding: 10px 0">Ver los combos</a></div></div>
-<div class="nx-rv" style="margin-top: 56px"><div class="nx-panel">
+<div class="nx-rv" style="margin-top: 56px"><div class="nx-panel"><div style="padding: 28px 26px; display: flex; gap: 28px 56px; flex-wrap: wrap">
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #E6EAF2">Programa de afiliados</div>
+<h3 style="margin: 8px 0 0; font-family: Sora, sans-serif; font-size: 24px; line-height: 1.25">Afiliarte no tiene costo.</h3>
+<p style="margin: 14px 0 0; color: #C9D3E6">Cuentas de fondeo y Brokers aliados son sin costo: te registras con los enlaces oficiales del equipo, cumples el mínimo de cada empresa y tu mentor te habilita.</p>
+<a class="nx-btn nx-ghost" href="#investigacion" style="margin-top: 22px; padding: 14px 22px">Ver empresas con enlace de afiliado</a>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF">Beneficios por ser Afiliado del Equipo</div>
+<p style="margin: 10px 0 12px; color: #A3B0C9; font-size: 15px">Descuentos en los programas Premium. En Networked Complete, según la duración del plan:</p>
+<div style="border-top: 1px solid #18233A; font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #18233A"><span>Empresa de fondeo afiliada</span><span style="font-family: Sora, sans-serif; font-weight: 700; white-space: nowrap">del 18 % al 50 %</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #18233A"><span>Broker afiliado</span><span style="font-family: Sora, sans-serif; font-weight: 700; white-space: nowrap">del 22 % al 55 %</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #18233A"><span>Broker + empresa de fondeo</span><span style="font-family: Sora, sans-serif; font-weight: 700; white-space: nowrap">del 25 % al 60 %</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #18233A"><span>Plantilla NRZ, afiliados elegibles</span><span style="font-family: Sora, sans-serif; font-weight: 700; white-space: nowrap">hasta 50 %</span></div>
+</div>
+</div>
+</div></div></div>
+<div class="nx-rv" style="margin-top: 22px"><div class="nx-panel">
 <div style="padding: 26px 26px 28px">
 <div style="display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; align-items: baseline; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase"><span style="color: #7FB0FF">Networked Complete · campaña de lanzamiento</span><span style="color: #7F8CA8">Precios en USD</span></div>
+<p style="margin: 12px 0 0; color: #C9D3E6; font-size: 15px">Tu descuento depende de dos cosas: tu afiliación y la duración del plan. El porcentaje que ves ya es el descuento total.</p>
 <p style="margin: 22px 0 10px; font-size: 15px; color: #C9D3E6"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #5CC8FF; margin-right: 10px">1</span>Tu afiliación</p>
 <div role="group" aria-label="Tu afiliación" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 8px 14px">
 <sc-for list="{{ afis }}" as="a"><button type="button" class="nx-pill" aria-pressed="{{ a.on }}" data-on-click="{{ a.pick }}" style="min-height: 52px; border-radius: 12px; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 500; text-align: left"><span>{{ a.label }}</span><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; white-space: nowrap">{{ a.pct }}</span></button></sc-for>
@@ -324,8 +421,8 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 <div style="margin-top: 14px; display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; font-size: 15px"><span style="padding: 4px 12px; border-radius: 99px; background: rgba(47, 217, 143, 0.14); color: #2FD98F; font-weight: 600">{{ sel.chip }}</span><span style="color: #C9D3E6">sobre el valor regular</span></div>
 <div style="margin-top: 22px; padding: 16px 18px; border: 1px solid #223150; border-radius: 12px; background: rgba(4, 7, 13, 0.5); max-width: 460px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-weight: 600">Pago total</span><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums">{{ sel.final }} USD</span></div><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 14px; color: #A3B0C9"><span>Ahorras {{ sel.ahorro }} USD</span><span style="text-decoration: line-through">{{ sel.regular }} USD</span></div><p style="margin: 10px 0 0; color: #C9D3E6; font-size: 14px">{{ sel.pagoTxt }}</p></div>
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px">
-<a class="nx-btn nx-primary" href="https://comunidad.networkedasociados.com/" style="padding: 14px 22px">Únete al equipo<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="nx-btn nx-ghost" href="#investigacion" style="padding: 14px 22px">Ver empresas con enlace de afiliado</a>
+<a class="nx-btn nx-primary" href="#equipo" style="padding: 14px 22px">Únete al equipo<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="nx-btn nx-ghost" href="https://wa.me/573102173493?text=Hola%20John%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Networked%20Asociados%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" style="padding: 14px 22px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.500z"/></svg>Hablar con John</a>
 </div>
 </div>
 <div style="flex: 1 1 440px; min-width: 0">
@@ -340,7 +437,7 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 </div>
 <div style="margin-top: 20px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #A3B0C9">Condiciones de elegibilidad</div>
 <p style="margin: 8px 0 0; color: #A3B0C9; font-size: 14px">{{ sel.eleg }}</p>
-<p style="margin: 8px 0 0; color: #FFC24B; font-size: 14px">Vigencia de la campaña y condiciones de renovación: [por definir]</p>
+<p style="margin: 8px 0 0; color: #A3B0C9; font-size: 14px">Campaña de lanzamiento vigente hasta el 28 de febrero de 2027. Al renovar, conservas tu precio de lanzamiento.</p>
 </div>
 <div style="flex: 1 1 100%; min-width: 0">
 <div style="display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; align-items: baseline"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF">Productos incluidos</span><span style="font-size: 14px; color: #A3B0C9">Lo que vale cada uno por separado</span></div>
@@ -383,27 +480,41 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 <h3 style="margin: 0; font-family: Sora, sans-serif; font-size: 26px; letter-spacing: -0.01em">Combos</h3>
 </div>
 <div class="nx-rv" style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 14px">
-<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px; display: flex; flex-direction: column"><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 18px">Networked Starter</div><div style="margin-top: 6px; color: #A3B0C9; font-size: 14px; flex: 1">Plantilla NRZ + libro y sistema de ejercicios</div><div style="margin-top: 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 28px; line-height: 1">49 USD</span><span style="color: #A3B0C9; font-size: 14px">por separado <span style="text-decoration: line-through">74 USD</span></span></div></div>
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px; display: flex; flex-direction: column"><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 18px">Networked Starter</div><div style="margin-top: 6px; color: #A3B0C9; font-size: 14px; flex: 1">Plantilla NRZ + libro y sistema de ejercicios<span style="display: block; margin-top: 6px; color: #E8CF9A; font-weight: 600">El libro va de regalo</span></div><div style="margin-top: 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 28px; line-height: 1">49 USD</span><span style="color: #A3B0C9; font-size: 14px">por separado <span style="text-decoration: line-through">74 USD</span></span></div></div>
 <div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px; display: flex; flex-direction: column"><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 18px">Networked Trader</div><div style="margin-top: 6px; color: #A3B0C9; font-size: 14px; flex: 1">Comunidad mensual + plantilla NRZ</div><div style="margin-top: 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 28px; line-height: 1">219 USD</span><span style="color: #A3B0C9; font-size: 14px">por separado <span style="text-decoration: line-through">248 USD</span></span></div></div>
-<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px; display: flex; flex-direction: column"><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 18px">Networked Mindset</div><div style="margin-top: 6px; color: #A3B0C9; font-size: 14px; flex: 1">Comunidad mensual + libro y sistema de ejercicios</div><div style="margin-top: 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 28px; line-height: 1">199 USD</span><span style="color: #A3B0C9; font-size: 14px">por separado <span style="text-decoration: line-through">224 USD</span></span></div></div>
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px; display: flex; flex-direction: column"><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 18px">Networked Mindset</div><div style="margin-top: 6px; color: #A3B0C9; font-size: 14px; flex: 1">Comunidad mensual + libro y sistema de ejercicios<span style="display: block; margin-top: 6px; color: #E8CF9A; font-weight: 600">El libro va de regalo</span></div><div style="margin-top: 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 28px; line-height: 1">199 USD</span><span style="color: #A3B0C9; font-size: 14px">por separado <span style="text-decoration: line-through">224 USD</span></span></div></div>
 <div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px; display: flex; flex-direction: column; border-color: #3B6FD6"><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 18px">Networked Complete</div><div style="margin-top: 6px; color: #A3B0C9; font-size: 14px; flex: 1">Comunidad, mentoría, plantilla NRZ, libro y sistema de ejercicios</div><div style="margin-top: 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 28px; line-height: 1; color: #5CC8FF">Hasta 60%</span><a href="#precios" style="color: #7FB0FF; font-size: 14px; font-weight: 600; text-underline-offset: 3px">Calcular mi precio</a></div></div>
 </div>
 <p class="nx-rv" style="margin: 22px 0 0; color: #A3B0C9; font-size: 14px">Todos los precios están expresados en USD. En Networked Complete, el porcentaje es el descuento total sobre el valor regular del combo y no se suma a otros descuentos.</p>
 </div>
+</div></div>
 
-<div style="border-top: 1px solid #18233A"><div class="nx-beam" aria-hidden="true"></div><div id="fundador" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; gap: 64px; flex-wrap: wrap; align-items: center; scroll-margin-top: 70px">
-<div class="nx-rv" style="flex: 0 1 360px; min-width: 0"><div class="nx-panel nx-photo"><div style="position: relative; border-radius: 15px; overflow: hidden; aspect-ratio: 4 / 5; background: #0C1322"><img src="../assets/john.jpg" alt="John Hansen Silva Peña" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%"><div aria-hidden="true" style="position: absolute; inset: 0; background: #9DB8F0; mix-blend-mode: multiply; opacity: 0.5"></div><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 7, 13, 0) 55%, rgba(4, 7, 13, 0.85) 100%)"></div></div></div></div>
-<div class="nx-rv" style="flex: 1 1 480px; min-width: 0">
-<p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">06 /</span> El fundador</p>
-<h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(30px, 3vw, 42px); line-height: 1.1; letter-spacing: -0.02em">John Hansen Silva Peña</h2>
-<p style="margin: 20px 0 0; color: #C9D3E6">Profesional en Banca y Finanzas, creador de contenido desde 2015 y autor de La Bitácora Rota y Una Promesa. Su saldo más bajo fue de 1,70 dólares. Desde ahí documenta el proceso completo, con aciertos y errores.</p>
-<p style="margin: 24px 0 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 24px"><span class="nx-chrome">Trabajando en ti para crecer juntos.</span></p>
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px 96px"><div class="nx-rv"><div style="display: flex; gap: 14px 24px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 22px 24px; border: 1px solid #1B2740; border-radius: 14px; background: #080D18"><div style="flex: 1 1 380px; min-width: 0"><div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 20px">Retos públicos del equipo</div><p style="margin: 6px 0 0; color: #A3B0C9; font-size: 15px">Los retos del equipo son públicos. Puedes verlos en la Academia.</p></div><a class="nx-btn nx-ghost" href="https://comunidad.networkedasociados.com/retos" style="padding: 14px 22px">Ver los retos públicos</a></div></div></div>
+
+<div style="border-top: 1px solid #18233A; background: #070C16"><div class="nx-beam" aria-hidden="true"></div><div id="preguntas" style="max-width: 920px; margin: 0 auto; padding: 96px 32px; scroll-margin-top: 70px">
+<div class="nx-rv"><p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">09 /</span> Preguntas frecuentes</p><h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(32px, 3.3vw, 46px); line-height: 1.08; letter-spacing: -0.02em">Preguntas frecuentes</h2></div>
+<div class="nx-rv" style="margin-top: 32px; border-top: 1px solid #18233A">
+<sc-for list="{{ faqs }}" as="q"><div style="border-bottom: 1px solid #18233A"><button type="button" class="nx-row nx-faq" aria-expanded="{{ q.open }}" data-on-click="{{ q.toggle }}" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 6px; min-height: 64px"><span style="font-weight: 600; font-size: 18px">{{ q.p }}</span><svg class="nx-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #7F8CA8"><path d="M9 6l6 6-6 6"/></svg></button><sc-if value="{{ q.open }}"><div class="nx-swap" style="padding: 0 6px 22px"><p style="margin: 0; max-width: 760px; color: {{ q.color }}">{{ q.r }}</p></div></sc-if></div></sc-for>
 </div>
 </div></div>
 
-<div style="border-top: 1px solid #18233A; background: #03060B"><div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px; display: flex; gap: 24px 40px; flex-wrap: wrap; align-items: center; justify-content: space-between; color: #A3B0C9; font-size: 14px">
-<span style="display: flex; align-items: center; gap: 12px"><img src="../assets/emblema.png" alt="" style="width: 44px; height: 37px; object-fit: contain"><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.06em; color: #EEF3FC">NETWORKED <span style="font-weight: 400; color: #A3B0C9">ASOCIADOS</span></span></span>
+<div style="border-top: 1px solid #18233A"><div class="nx-beam" aria-hidden="true"></div><div id="fundador" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; gap: 64px; flex-wrap: wrap; align-items: center; scroll-margin-top: 70px">
+<div class="nx-rv" style="flex: 0 1 360px; min-width: 0"><div class="nx-panel nx-photo"><div style="position: relative; border-radius: 15px; overflow: hidden; aspect-ratio: 4 / 5; background: #0C1322"><img src="__BASE__assets/john.jpg" alt="John Hansen Silva Peña" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%"><div aria-hidden="true" style="position: absolute; inset: 0; background: #9DB8F0; mix-blend-mode: multiply; opacity: 0.5"></div><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 7, 13, 0) 55%, rgba(4, 7, 13, 0.85) 100%)"></div></div></div></div>
+<div class="nx-rv" style="flex: 1 1 480px; min-width: 0">
+<p style="margin: 0 0 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF"><span style="color: #7F8CA8">10 /</span> El fundador</p>
+<h2 style="margin: 0; font-family: Sora, sans-serif; font-size: clamp(30px, 3vw, 42px); line-height: 1.1; letter-spacing: -0.02em">John Hansen Silva Peña</h2>
+<p style="margin: 20px 0 0; color: #C9D3E6">Profesional en Banca y Finanzas, creador de contenido desde 2015 y autor de La Bitácora Rota y Una Promesa. Su saldo más bajo fue de 1,70 dólares. Desde ahí documenta el proceso completo, con aciertos y errores.</p>
+<p style="margin: 24px 0 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 24px"><span class="nx-chrome">Trabajando en ti para crecer juntos.</span></p>
+<div style="margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap"><sc-for list="{{ redes }}" as="r"><a href="{{ r.url }}" target="_blank" rel="noopener" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid #223150; border-radius: 999px; color: #EEF3FC; text-decoration: none; font-size: 15px; font-weight: 500">{{ r.n }}</a></sc-for></div>
+<sc-if value="{{ hayVideo }}"><div style="margin-top: 28px; max-width: 560px; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid #1B2740"><iframe src="{{ videoSrc }}" title="Video de presentación de John Hansen" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen style="width: 100%; height: 100%; border: 0; display: block"></iframe></div></sc-if>
+</div>
+</div></div>
+
+<a class="nx-wa" href="https://wa.me/573102173493?text=Hola%20John%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20Networked%20Asociados%20y%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Hablar con John por WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.500z"/></svg><span>WhatsApp</span></a>
+<div style="border-top: 1px solid #18233A; background: #03060B"><div style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 96px; display: flex; gap: 24px 40px; flex-wrap: wrap; align-items: center; justify-content: space-between; color: #A3B0C9; font-size: 14px">
+<span style="display: flex; align-items: center; gap: 12px"><img src="__BASE__assets/emblema.png" alt="Logo de Networked Asociados" style="width: 44px; height: 37px; object-fit: contain"><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.06em; color: #EEF3FC">NETWORKED <span style="font-weight: 400; color: #A3B0C9">ASOCIADOS</span></span></span>
 <span style="flex: 1 1 420px; max-width: 680px">El trading implica riesgo y puede ocasionar pérdidas. El contenido es educativo y no constituye asesoría financiera. Networked puede recibir comisiones por enlaces de afiliado; esto no condiciona las evaluaciones.</span>
+<span style="flex: 1 1 100%; display: flex; gap: 6px 28px; flex-wrap: wrap"><a href="__BASE__legal/privacidad.html" style="padding: 10px 0">Política de privacidad</a><a href="__BASE__legal/condiciones.html" style="padding: 10px 0">Términos y condiciones</a><a href="__BASE__legal/reembolsos.html" style="padding: 10px 0">Política de reembolsos</a></span>
 </div></div>
 
 </div>
@@ -411,6 +522,7 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 <script>
 var NX_EMPRESAS = __EMPRESAS_JSON__;
 var NX_CURSO = __CURSO_JSON__;
+var NX_CFG = __CFG_JSON__;
 </script>
 <script>
 (function () {
@@ -487,7 +599,7 @@ function morph(a, b) {
   if (a.__h) { wire(a); }
   sync(a, b);
 }
-var state = { aud: 'visita', mod: 0, filtro: 'todas', abierta: 'weltrade', afi: 3, plan: 3, peg: 0, k: 1 };
+var state = { aud: 'visita', mod: 0, filtro: 'todas', abierta: 'weltrade', afi: 3, plan: 3, peg: 0, k: 1, menu: false, planes: false, faq: -1 };
 function render() {
   var tmp = document.createElement('div');
   kids(tpl, renderVals(), tmp);
@@ -508,7 +620,7 @@ var CURSO_T = [
 { t: 'Errores comunes y cómo evitarlos', l: [['9.1', 'Errores frecuentes y consejos para prevenirlos']] },
 { t: 'Conclusiones y próximos pasos', l: [['10.1', 'Resumen de lo aprendido y recomendaciones para continuar como trader'], ['10.2', 'Beneficios de unirte a los grupos privados VIP']] }
 ];
-var CUR = window.NX_CURSO || {}, EMP = window.NX_EMPRESAS || [];
+var CUR = window.NX_CURSO || {}, EMP = window.NX_EMPRESAS || [], CFG = window.NX_CFG || {};
 var publicadas = 0, k0;
 for (k0 in CUR) { if (CUR[k0] && CUR[k0].video) { publicadas++; } }
 var COMUNIDAD = 'https://comunidad.networkedasociados.com/';
@@ -661,6 +773,18 @@ function renderVals() {
   var pegData = [['Psicología', '70%', '#2F7BFF'], ['Ejecución', '15%', '#5CC8FF'], ['Gestión del riesgo', '15%', '#D5DCEA']];
   var pegItems = pegData.map(function (g, i) { return { label: g[0], pct: g[1], color: g[2], on: s.peg === i, pick: set({ peg: i }) }; });
   var arc = function (i) { return { w: s.peg === i ? '26px' : '16px', o: s.peg === i ? 1 : 0.5 }; };
+  var PEND = 'Respuesta pendiente: la escribo cuando me la confirmes.';
+  var faqData = [
+    ['¿Necesito experiencia?', 'No. El curso gratuito empieza desde cero y avanza paso a paso.'],
+    ['¿Cuánto capital necesito para empezar?', 'Recomendamos operar con 200 USD. El mínimo es de 100 USD. Opera solo con dinero que puedas permitirte perder.'],
+    ['¿Es un grupo de señales?', 'No. Es un equipo con acompañamiento, mentoría, sesiones en directo y herramientas de trabajo.'],
+    ['¿Cómo funciona el examen de admisión?', 'Primero te registras gratis en la Academia y haces el curso gratuito. Luego presentas el examen de admisión, que no tiene costo. Tu mentor revisa tu solicitud y te da acceso.'],
+    ['¿Cómo funciona el descuento de afiliado?', 'Te registras con los enlaces oficiales de Networked, mantienes una cuenta o producto activo elegible y cumples las condiciones de verificación. El descuento depende de tu afiliación y de la duración del plan. El porcentaje que ves en la calculadora ya es el descuento total.'],
+    ['¿Puedo cancelar?', 'Sí, si hay una justa causa. En ese caso, el valor a devolver se prorratea. Los detalles están en la Política de reembolsos.'],
+    ['¿Qué son los índices sintéticos?', 'Son instrumentos que simulan el movimiento de un mercado mediante un algoritmo. No dependen de noticias ni de un activo real, y se pueden operar todos los días. Como todo instrumento de trading, tienen riesgo de pérdida.']
+  ];
+  var faqs = faqData.map(function (f, i) { return { p: f[0], r: f[1] || PEND, color: f[1] ? '#C9D3E6' : '#FFC24B', open: s.faq === i, toggle: set({ faq: s.faq === i ? -1 : i }) }; });
+  var redes = (CFG.redes || []).map(function (r) { return { n: r[0], url: r[1] }; });
   var k = typeof s.k === 'number' ? s.k : 1;
   return {
     net: 'net',
@@ -671,6 +795,10 @@ function renderVals() {
     },
     heroLeave: function () { net.ptr = null; },
     spot: spot,
+    menuOpen: !!s.menu, toggleMenu: set({ menu: !s.menu }), closeMenu: function (e) { if (s.menu && e.target.closest && e.target.closest('a')) { setState({ menu: false }); } },
+    planesOpen: !!s.planes, togglePlanes: set({ planes: !s.planes }), planesTxt: s.planes ? 'Ocultar los planes' : 'Ver todos los planes',
+    faqs: faqs, redes: redes,
+    hayVideo: !!CFG.video, sinVideo: !CFG.video, videoSrc: CFG.video ? 'https://www.youtube-nocookie.com/embed/' + CFG.video : '',
     audV: s.aud === 'visita', audE: s.aud === 'equipo',
     pickV: set({ aud: 'visita' }), pickE: set({ aud: 'equipo' }),
     n1: Math.round(11 * k), n2: Math.round(7 * k), n3: Math.round(EMP.length * k),
@@ -704,5 +832,5 @@ if (!net.reduce && document.visibilityState === 'visible') {
 startNet(root.querySelector('[data-ref="net"]'));
 })();
 </script>
-</body>
+__ANALYTICS__</body>
 </html>
