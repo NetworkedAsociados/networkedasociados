@@ -780,7 +780,7 @@ function renderVals() {
     ['¿Es un grupo de señales?', 'No. Es un equipo con acompañamiento, mentoría, sesiones en directo y herramientas de trabajo.'],
     ['¿Cómo funciona el examen de admisión?', 'Primero te registras gratis en la Academia y haces el curso gratuito. Luego presentas el examen de admisión, que no tiene costo. Tu mentor revisa tu solicitud y te da acceso.'],
     ['¿Cómo funciona el descuento de afiliado?', 'Te registras con los enlaces oficiales de Networked, mantienes una cuenta o producto activo elegible y cumples las condiciones de verificación. El descuento depende de tu afiliación y de la duración del plan. El porcentaje que ves en la calculadora ya es el descuento total.'],
-    ['¿Puedo cancelar?', 'Sí, si hay una justa causa y dentro de un máximo de 10 días. El valor a devolver se prorratea y, según el plan, se cobra una multa por uso de la plataforma. Los detalles están en la Política de reembolsos.'],
+    ['¿Puedo cancelar?', 'Sí, si hay una justa causa y dentro de un máximo de 10 días. El valor a devolver se prorratea y se cobra una multa por uso de la plataforma, que depende del plan y del tiempo de uso. Los detalles están en la Política de reembolsos.'],
     ['¿Qué son los índices sintéticos?', 'Son instrumentos que simulan el movimiento de un mercado mediante un algoritmo. No dependen de noticias ni de un activo real, y se pueden operar todos los días. Como todo instrumento de trading, tienen riesgo de pérdida.']
   ];
   var faqs = faqData.map(function (f, i) { return { p: f[0], r: f[1] || PEND, color: f[1] ? '#C9D3E6' : '#FFC24B', open: s.faq === i, toggle: set({ faq: s.faq === i ? -1 : i }) }; });
