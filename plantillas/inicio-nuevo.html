@@ -195,7 +195,7 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 <p style="margin: 20px 0 0; color: #C9D3E6">10 módulos y 20 lecciones en video, cada una con su material en PDF y su evaluación. Se publica lección a lección.</p>
 <div style="margin-top: 28px; height: 10px; border-radius: 99px; background: #121B2E; overflow: hidden"><div style="position: relative; width: {{ pubPct }}; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #2F7BFF, #5CC8FF); transform-origin: left center; overflow: hidden; animation: nx-grow 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards"><span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0)); animation: nx-sheen 2.6s linear infinite"></span></div></div>
 <p style="margin: 10px 0 0; color: #A3B0C9; font-size: 14px">{{ pubTxt }}</p>
-<a class="nx-btn nx-primary" href="{{ leccion1 }}" target="_blank" rel="noopener" style="margin-top: 28px; padding: 14px 22px">Empezar la lección 1<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="nx-btn nx-primary" href="https://comunidad.networkedasociados.com/" style="margin-top: 28px; padding: 14px 22px">Empezar la lección 1<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div>
 <div class="nx-rv" style="flex: 1 1 560px; min-width: 0">
 <div class="nx-panel"><div style="padding: 24px">
@@ -206,7 +206,7 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 <div data-key="{{ modSel.num }}" class="nx-swap" style="margin-top: 24px">
 <h3 style="margin: 0; font-family: Sora, sans-serif; font-size: 24px; line-height: 1.2">{{ modSel.titulo }}</h3>
 <div style="margin-top: 16px; border-top: 1px solid #18233A; min-height: 300px">
-<sc-for list="{{ modSel.lecciones }}" as="l"><div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #18233A; align-items: baseline"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: #7FB0FF; width: 40px; flex: none">{{ l.n }}</span><div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; justify-content: space-between"><span style="flex: 1 1 240px; min-width: 0">{{ l.titulo }}</span><sc-if value="{{ l.disp }}"><a href="{{ l.video }}" target="_blank" rel="noopener" style="color: #2FD98F; font-size: 14px; font-weight: 600; white-space: nowrap; text-underline-offset: 3px">Ver lección · {{ l.dur }}</a></sc-if><sc-if value="{{ l.pend }}"><span style="color: #7F8CA8; font-size: 14px; white-space: nowrap">En desarrollo</span></sc-if></div></div></sc-for>
+<sc-for list="{{ modSel.lecciones }}" as="l"><div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #18233A; align-items: baseline"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: #7FB0FF; width: 40px; flex: none">{{ l.n }}</span><div style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: baseline; justify-content: space-between"><span style="flex: 1 1 240px; min-width: 0">{{ l.titulo }}</span><sc-if value="{{ l.disp }}"><a href="{{ l.video }}" style="color: #2FD98F; font-size: 14px; font-weight: 600; white-space: nowrap; text-underline-offset: 3px">Ver lección · {{ l.dur }}</a></sc-if><sc-if value="{{ l.pend }}"><span style="color: #7F8CA8; font-size: 14px; white-space: nowrap">En desarrollo</span></sc-if></div></div></sc-for>
 </div>
 </div>
 </div></div>
@@ -314,11 +314,18 @@ a{color:#EEF3FC}a:hover{color:#8DB8FF}
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #18233A"><span style="color: #A3B0C9">Ahorro acumulado</span><span style="font-weight: 600; color: #2FD98F; font-variant-numeric: tabular-nums">{{ sel.ahorro }} USD</span></div>
 <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #18233A"><span style="color: #EEF3FC; font-weight: 600">Importe total a pagar</span><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums">{{ sel.final }} USD</span></div>
 </div>
-<div style="margin-top: 20px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #A3B0C9">Productos incluidos</div>
-<div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px"><span style="padding: 6px 12px; border-radius: 99px; border: 1px solid #223150; color: #C9D3E6">Comunidad</span><span style="padding: 6px 12px; border-radius: 99px; border: 1px solid #223150; color: #C9D3E6">Mentoría</span><span style="padding: 6px 12px; border-radius: 99px; border: 1px solid #223150; color: #C9D3E6">Plantilla NRZ</span><span style="padding: 6px 12px; border-radius: 99px; border: 1px solid #223150; color: #C9D3E6">Libro y sistema de ejercicios</span></div>
 <div style="margin-top: 20px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #A3B0C9">Condiciones de elegibilidad</div>
 <p style="margin: 8px 0 0; color: #A3B0C9; font-size: 14px">{{ sel.eleg }}</p>
 <p style="margin: 8px 0 0; color: #FFC24B; font-size: 14px">Vigencia de la campaña y condiciones de renovación: [por definir]</p>
+</div>
+<div style="flex: 1 1 100%; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; align-items: baseline"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #7FB0FF">Productos incluidos</span><span style="font-size: 14px; color: #A3B0C9">Lo que vale cada uno por separado</span></div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 14px">
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px; display: flex; flex-direction: column"><span class="nx-ico" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #7FB0FF; background: linear-gradient(135deg, rgba(47, 123, 255, 0.24), rgba(92, 200, 255, 0.08)); border: 1px solid #2A3A5E"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M11 7l-4.8 9M13 7l4.8 9M7.2 18h9.6"/></svg></span><div style="margin-top: 16px; font-family: Sora, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25">Comunidad y mentoría</div><div style="margin-top: 6px; color: #A3B0C9; font-size: 14px; flex: 1">{{ sel.comDesc }}</div><div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #18233A; display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><span style="font-size: 14px; color: #A3B0C9">Valor</span><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums">{{ sel.comVal }} USD</span></div></div>
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px; display: flex; flex-direction: column"><span class="nx-ico" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #7FB0FF; background: linear-gradient(135deg, rgba(47, 123, 255, 0.24), rgba(92, 200, 255, 0.08)); border: 1px solid #2A3A5E"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4" rx="1"/><rect x="3.5" y="15.5" width="17" height="4" rx="1"/><path d="M6 15l4-3 3 2 5-5"/></svg></span><div style="margin-top: 16px; font-family: Sora, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25">Plantilla NRZ</div><div style="margin-top: 6px; color: #A3B0C9; font-size: 14px; flex: 1">La herramienta del equipo para MetaTrader 5</div><div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #18233A; display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><span style="font-size: 14px; color: #A3B0C9">Valor</span><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums">49 USD</span></div></div>
+<div class="nx-card" data-on-mousemove="{{ spot }}" style="padding: 22px; display: flex; flex-direction: column"><span class="nx-ico" style="width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #7FB0FF; background: linear-gradient(135deg, rgba(47, 123, 255, 0.24), rgba(92, 200, 255, 0.08)); border: 1px solid #2A3A5E"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8.5 7.5h7.5M8.5 11h5"/></svg></span><div style="margin-top: 16px; font-family: Sora, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25">Libro y sistema de ejercicios</div><div style="margin-top: 6px; color: #A3B0C9; font-size: 14px; flex: 1">La Bitácora Rota y Una Promesa: psicología y disciplina en el trading</div><div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #18233A; display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><span style="font-size: 14px; color: #A3B0C9">Valor</span><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums">25 USD</span></div></div>
+<div style="padding: 22px; display: flex; flex-direction: column; border-radius: 14px; border: 1px solid #5CC8FF; background: linear-gradient(160deg, rgba(47, 123, 255, 0.24), rgba(8, 13, 24, 0.92) 62%); box-shadow: 0 26px 60px -34px #2F7BFF"><div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #2FD98F">Todo junto, a precio de lanzamiento</div><div style="margin-top: 16px; color: #A3B0C9; font-size: 14px">Valor por separado: <span style="text-decoration: line-through">{{ sel.regular }} USD</span></div><div style="margin-top: 6px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; flex: 1"><span class="nx-chrome" style="font-family: Sora, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ sel.final }}</span><span style="font-size: 15px; font-weight: 600; color: #A3B0C9">USD</span></div><div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #223150; display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><span style="font-size: 14px; color: #A3B0C9">Ahorras</span><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 20px; color: #2FD98F; font-variant-numeric: tabular-nums">{{ sel.ahorro }} USD</span></div></div>
+</div>
 </div>
 </div></div>
 </div></div>
@@ -490,7 +497,6 @@ var CUR = window.NX_CURSO || {}, EMP = window.NX_EMPRESAS || [];
 var publicadas = 0, k0;
 for (k0 in CUR) { if (CUR[k0] && CUR[k0].video) { publicadas++; } }
 var COMUNIDAD = 'https://comunidad.networkedasociados.com/';
-var leccion1 = (CUR['1.1'] && CUR['1.1'].video) || (CUR['0'] && CUR['0'].video) || COMUNIDAD;
 
 /* ---------- red de nodos y contadores ---------- */
 var net = { ptr: null, vis: true, raf: 0, reduce: false };
@@ -581,7 +587,7 @@ function renderVals() {
   var cm = CURSO_T[s.mod] || CURSO_T[0];
   var modSel = {
     num: two(s.mod + 1), pos: 'Módulo ' + two(s.mod + 1) + ' de 10', titulo: cm.t,
-    lecciones: cm.l.map(function (l) { var d = CUR[l[0]] || {}; return { n: l[0], titulo: l[1], dur: d.duracion || '', video: d.video || '', disp: !!d.video, pend: !d.video }; })
+    lecciones: cm.l.map(function (l) { var d = CUR[l[0]] || {}; return { n: l[0], titulo: l[1], dur: d.duracion || '', video: d.video ? COMUNIDAD : '', disp: !!d.video, pend: !d.video }; })
   };
   var pasa = function (e, f) { return f === 'todas' || (f === 'peligro' ? !!e.p : e.tipo === f); };
   var cuenta = function (f) { return EMP.filter(function (e) { return pasa(e, f); }).length; };
@@ -631,6 +637,8 @@ function renderVals() {
     titulo: 'Networked Complete ' + sp.n.toLowerCase() + ' · ' + afiData[ai][1],
     final: mon(sc.fin), regular: mon(sp.reg), chip: '−' + sc.pct + '%', pctTxt: sc.pct + '%', ahorro: mon(sc.aho), eq: mon(sc.eq),
     dur: sp.m > 1 ? sp.m + ' meses' : '1 mes',
+    comVal: mon(19900 * sp.m),
+    comDesc: 'Acompañamiento, mentoría y sesiones en directo durante ' + (sp.m > 1 ? sp.m + ' meses' : '1 mes'),
     eqLabel: sp.m > 1 ? 'Equivalente mensual' : 'Pago mensual',
     pagoTxt: sp.m > 1 ? 'Se paga en un solo pago anticipado por ' + sp.m + ' meses. El valor al mes es una referencia, no una cuota mensual.' : 'Pago correspondiente a 1 mes de Networked Complete.',
     eleg: ai ? 'El beneficio de afiliación está disponible únicamente para usuarios registrados mediante los enlaces oficiales de Networked que mantengan una cuenta o producto activo elegible y cumplan las condiciones de verificación.' : 'Este precio no requiere afiliación. Con afiliación elegible, el descuento de este plan llega hasta el ' + sp.pct[3] + '%.'
@@ -653,7 +661,6 @@ function renderVals() {
     n1: Math.round(11 * k), n2: Math.round(7 * k), n3: Math.round(EMP.length * k),
     pubPct: Math.min(100, Math.round(publicadas / 20 * 100)) + '%',
     pubTxt: publicadas === 1 ? '1 lección publicada · las demás en desarrollo' : publicadas + ' lecciones publicadas · las demás en desarrollo',
-    leccion1: leccion1,
     mods: mods, modSel: modSel,
     filtros: filtros, filas: filas,
     verPeligro: set({ filtro: 'peligro', abierta: '' }),
