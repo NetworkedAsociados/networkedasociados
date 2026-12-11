@@ -628,8 +628,12 @@ def build():
 {BORRADOR}
 <h2>Reembolso del mes con la plantilla NRZ</h2>
 <ul><li>El reembolso se revisa mes a mes.</li><li>Solo aplica si el trader cierra el mes en negativo en su balance de operativa.</li><li>La plantilla va avisando si sigues aplicando al reembolso.</li><li>Un mal manejo o mal uso de la plantilla cancela el reembolso de ese mes.</li></ul>
-<p>Qué se considera mal manejo: {P("lista de conductas que cancelan el reembolso")}. A qué productos y planes aplica y qué valor se devuelve: {P("productos, planes y valor del reembolso")}.</p>
-<h2>Cancelación</h2><p>Si hay una justa causa, se puede cancelar. En ese caso, el valor a devolver se prorratea. Qué se considera justa causa y cómo se calcula el prorrateo: {P("definir con el abogado")}.</p>
+<h2>Qué se considera mal manejo</h2>
+<ul><li>No poner stop loss (SL) en los primeros minutos de la operación.</li><li>No respetar la pérdida diaria.</li><li>No respetar la pérdida máxima.</li><li>Usar martingala.</li><li>Sobreoperar.</li><li>Sobrelotearse (operar con un lote demasiado grande).</li></ul>
+<p>A qué productos y planes aplica y qué valor se devuelve: {P("productos, planes y valor del reembolso")}.</p>
+<h2>Cancelación</h2>
+<ul><li>Si hay una justa causa, se puede cancelar.</li><li>Hay un máximo de 10 días para hacerlo.</li><li>El valor a devolver se prorratea.</li><li>Según el plan, se cobra una multa por uso de la plataforma.</li></ul>
+<p>Desde cuándo se cuentan los 10 días: {P("fecha desde la que corre el plazo")}. Valor de la multa en cada plan: {P("multa por plan")}. Qué se considera justa causa y cómo se calcula el prorrateo: {P("definir con el abogado")}.</p>
 <h2>Cómo pedirlo</h2><p>Escribe por <a href="{R["whatsapp_directo"]}">WhatsApp</a> (+57 310 217 3493) o al correo {CORREO} e indica tu nombre, el producto y la fecha de compra.</p>
 <h2>Cómo se devuelve el dinero</h2><p>{P("medio de devolución y tiempo que tarda")}.</p>
 <h2>Responsable</h2><p>{AUTOR}, {PAIS}.</p>'''),
