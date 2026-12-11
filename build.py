@@ -701,6 +701,24 @@ def build():
     p404 = layout('/404.html', 'Página no encontrada | NetworkedAsociados', 'La página que buscas no existe.', body, robots='noindex')
     write('/404.html', p404.replace('data-base="./"', 'data-base="/"').replace('href="./', 'href="/').replace('src="./', 'src="/'))
 
+    # Vista previa del nuevo inicio (/nuevo/): no está enlazada, no se indexa y no entra al sitemap.
+    # Toma calificaciones, estados y resúmenes de data/empresas.json y las lecciones publicadas de data/curso.json.
+    tpl_nuevo = os.path.join(ROOT, 'plantillas', 'inicio-nuevo.html')
+    if os.path.isfile(tpl_nuevo):
+        orden = sorted(range(len(EMP)), key=lambda i: (-(EMP[i].get('calificacion') or 0), i))
+        emp_js = [{'id': e['id'], 'n': e['nombre'], 'tipo': e['tipo'], 'e': e.get('estado', ''), 'c': e.get('calificacion') or 0,
+                   'p': e.get('zona') == 'peligro', 'r': e.get('resumen', ''), 'url': '../' + url_of(e['analisis'])}
+                  for e in (EMP[i] for i in orden)]
+        cur_js = {}
+        ruta_curso = os.path.join(ROOT, 'data', 'curso.json')
+        if os.path.isfile(ruta_curso):
+            for m in json.load(open(ruta_curso, encoding='utf-8')).get('modulos', []):
+                for l in m.get('lecciones', []):
+                    cur_js[str(l.get('numero'))] = {'video': l.get('video') or '', 'duracion': l.get('duracion') or ''}
+        js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
+        write('/nuevo/index.html', open(tpl_nuevo, encoding='utf-8').read()
+              .replace('__EMPRESAS_JSON__', js(emp_js)).replace('__CURSO_JSON__', js(cur_js)))
+
     # sitemap y robots
     sm = ''.join(f'<url><loc>{DOM}{u.replace(" ", "%20")}</loc><lastmod>{d}</lastmod></url>\n' for u, d in sitemap)
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
