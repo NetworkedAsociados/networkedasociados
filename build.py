@@ -594,10 +594,11 @@ def build():
     P = lambda t: f'<span class="pend">PENDIENTE: {t}</span>'
     PAIS = CFG.get('pais') or 'Colombia'
     BORRADOR = '<p><span class="pend">BORRADOR: este texto debe revisarlo un abogado antes de darlo por definitivo.</span></p>'
+    CORREO = (f'<a href="mailto:{esc(CFG["correo"])}">{esc(CFG["correo"])}</a>' if CFG.get('correo') else P("correo electrónico de contacto"))
     legal = {
      'aviso-legal': ('Aviso legal', 'Información sobre el titular del sitio y el carácter informativo del contenido.', f'''
 <h2>Titular del sitio</h2><p>Este sitio es operado por {AUTOR}, bajo la marca NetworkedAsociados.</p>
-<p>Correo de contacto: {P("correo electrónico de contacto")}. Ciudad y país: {P("ciudad y país del titular")}.</p>
+<p>Correo de contacto: {CORREO}. País: {PAIS}.</p>
 <h2>Carácter del contenido</h2><p>{DISCLAIMER}</p>
 <h2>Opiniones y experiencias</h2><p>Los análisis combinan hechos verificables, experiencias personales y opiniones. Cada ficha indica la base de su evaluación. Las calificaciones reflejan mi criterio y mi experiencia en una fecha determinada; no son certificaciones oficiales.</p>
 <h2>Rectificaciones</h2><p>Si consideras que alguna información es inexacta o está desactualizada, escríbeme por <a href="{R["telegram_directo"]}">Telegram</a> o <a href="{R["whatsapp_directo"]}">WhatsApp</a> con las pruebas disponibles. Reviso cada solicitud y actualizo el contenido cuando corresponde.</p>
@@ -611,10 +612,10 @@ def build():
 <h2>La Academia</h2><p>La Academia (comunidad.networkedasociados.com) es una plataforma aparte, donde creas una cuenta para usar el curso, el Test Psicotrading y las herramientas del equipo. Datos que guarda la Academia y para qué se usan: {P("lista de datos que pide la Academia al registrarse y al usar la bitácora")}.</p>
 <h2>Medición de visitas</h2><p>{P("confirma si se activa Cloudflare Web Analytics; mide visitas sin cookies ni datos personales")}.</p>
 <h2>Tus derechos</h2><p>Puedes pedir que se consulten, corrijan o eliminen tus datos escribiendo al correo de contacto. {P("un abogado debe confirmar la norma aplicable según el país del responsable")}.</p>
-<h2>Responsable y contacto</h2><p>{AUTOR}, {PAIS}. Correo: {P("correo electrónico para temas de privacidad")}.</p>'''),
+<h2>Responsable y contacto</h2><p>{AUTOR}, {PAIS}. Correo: {CORREO}.</p>'''),
      'condiciones': ('Términos y condiciones', 'Condiciones para usar el contenido y los programas de NetworkedAsociados.', f'''
 {BORRADOR}
-<h2>Responsable</h2><p>{AUTOR}, {PAIS}, bajo la marca NetworkedAsociados. Correo de contacto: {P("correo electrónico de contacto")}.</p>
+<h2>Responsable</h2><p>{AUTOR}, {PAIS}, bajo la marca NetworkedAsociados. Correo de contacto: {CORREO}.</p>
 <h2>Admisión al equipo</h2><p>Entrar al equipo no es una compra automática. Primero te registras gratis en la Academia y haces el curso gratuito, luego presentas el examen de admisión y tu mentor revisa tu solicitud antes de darte acceso.</p>
 <h2>Precios y campaña de lanzamiento</h2><p>Todos los precios están en dólares estadounidenses (USD). La campaña de lanzamiento está vigente hasta el 28 de febrero de 2027. Al renovar, conservas tu precio de lanzamiento. En Networked Complete, el porcentaje mostrado es el descuento total y no se suma a otros descuentos.</p>
 <h2>Beneficios de afiliación</h2><p>Están disponibles únicamente para usuarios registrados mediante los enlaces oficiales de Networked que mantengan una cuenta o producto activo elegible y cumplan las condiciones de verificación.</p>
@@ -625,10 +626,11 @@ def build():
 <h2>Cambios</h2><p>Estas condiciones pueden actualizarse. Última revisión: {fecha(date.today().isoformat())}.</p>'''),
      'reembolsos': ('Política de reembolsos', 'Cómo pedir un reembolso de los programas de NetworkedAsociados.', f'''
 {BORRADOR}
-<h2>Hay reembolsos dentro de un plazo</h2><p>Puedes pedir un reembolso dentro de un plazo contado desde la compra. Plazo: {P("número de días para pedir el reembolso")}.</p>
-<h2>A qué productos aplica</h2><p>{P("productos y planes que tienen reembolso, y los que no")}.</p>
-<h2>Condiciones</h2><p>{P("condiciones para que el reembolso proceda; no hay ninguna definida todavía")}.</p>
-<h2>Cómo pedirlo</h2><p>Escribe por <a href="{R["whatsapp_directo"]}">WhatsApp</a> o al correo {P("correo electrónico de contacto")} e indica tu nombre, el producto y la fecha de compra.</p>
+<h2>Reembolso del mes con la plantilla NRZ</h2>
+<ul><li>El reembolso se revisa mes a mes.</li><li>Solo aplica si el trader cierra el mes en negativo en su balance de operativa.</li><li>La plantilla va avisando si sigues aplicando al reembolso.</li><li>Un mal manejo o mal uso de la plantilla cancela el reembolso de ese mes.</li></ul>
+<p>Qué se considera mal manejo: {P("lista de conductas que cancelan el reembolso")}. A qué productos y planes aplica y qué valor se devuelve: {P("productos, planes y valor del reembolso")}.</p>
+<h2>Cancelación</h2><p>Si hay una justa causa, se puede cancelar. En ese caso, el valor a devolver se prorratea. Qué se considera justa causa y cómo se calcula el prorrateo: {P("definir con el abogado")}.</p>
+<h2>Cómo pedirlo</h2><p>Escribe por <a href="{R["whatsapp_directo"]}">WhatsApp</a> (+57 310 217 3493) o al correo {CORREO} e indica tu nombre, el producto y la fecha de compra.</p>
 <h2>Cómo se devuelve el dinero</h2><p>{P("medio de devolución y tiempo que tarda")}.</p>
 <h2>Responsable</h2><p>{AUTOR}, {PAIS}.</p>'''),
      'afiliados': ('Enlaces de afiliado y conflictos de interés', 'Cómo funcionan los enlaces de afiliado de NetworkedAsociados y qué relaciones comerciales existen.', f'''

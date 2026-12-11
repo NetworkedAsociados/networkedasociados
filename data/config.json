@@ -45,6 +45,8 @@
  "video_fundador": "",
  "cloudflare_token": "",
  "nuevo_inicio_es_portada": false,
+ "correo": "networkedapsociados@gmail.com",
  "_pendiente": "Completa linkedin si quieres mostrarlo. Revisa los títulos de videos_destacados: los escribí según la página donde aparece cada video.",
- "_nuevo_inicio": "video_fundador: ID del video de YouTube del fundador. cloudflare_token: token de Cloudflare Web Analytics. nuevo_inicio_es_portada: ponlo en true para que /nuevo/ pase a ser la portada."
+ "_nuevo_inicio": "video_fundador: ID del video de YouTube del fundador. cloudflare_token: token de Cloudflare Web Analytics. nuevo_inicio_es_portada: ponlo en true para que /nuevo/ pase a ser la portada.",
+ "_correo": "REVISAR: el correo se escribió con \"ap\" (networkedapsociados). Confirmar la ortografía antes de publicar."
 }
