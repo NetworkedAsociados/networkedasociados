@@ -592,6 +592,8 @@ def build():
 
     # ---- legal ----
     P = lambda t: f'<span class="pend">PENDIENTE: {t}</span>'
+    PAIS = CFG.get('pais') or 'Colombia'
+    BORRADOR = '<p><span class="pend">BORRADOR: este texto debe revisarlo un abogado antes de darlo por definitivo.</span></p>'
     legal = {
      'aviso-legal': ('Aviso legal', 'Información sobre el titular del sitio y el carácter informativo del contenido.', f'''
 <h2>Titular del sitio</h2><p>Este sitio es operado por {AUTOR}, bajo la marca NetworkedAsociados.</p>
@@ -600,17 +602,35 @@ def build():
 <h2>Opiniones y experiencias</h2><p>Los análisis combinan hechos verificables, experiencias personales y opiniones. Cada ficha indica la base de su evaluación. Las calificaciones reflejan mi criterio y mi experiencia en una fecha determinada; no son certificaciones oficiales.</p>
 <h2>Rectificaciones</h2><p>Si consideras que alguna información es inexacta o está desactualizada, escríbeme por <a href="{R["telegram_directo"]}">Telegram</a> o <a href="{R["whatsapp_directo"]}">WhatsApp</a> con las pruebas disponibles. Reviso cada solicitud y actualizo el contenido cuando corresponde.</p>
 <p>Este texto es una base informativa y no reemplaza la revisión de un profesional del derecho.</p>'''),
-     'privacidad': ('Política de privacidad y cookies', 'Qué datos se tratan al visitar NetworkedAsociados y qué servicios de terceros intervienen.', f'''
+     'privacidad': ('Política de privacidad', 'Qué datos se tratan al visitar NetworkedAsociados y qué servicios de terceros intervienen.', f'''
+{BORRADOR}
 <h2>Datos que recibo</h2><p>Este sitio no tiene formularios de registro ni guarda datos personales en un servidor propio. Cuando me escribes por WhatsApp o Telegram, esos datos se tratan dentro de esas plataformas según sus propias políticas.</p>
 <h2>Servicios de terceros</h2><ul><li>Google Fonts, para cargar las tipografías.</li><li>YouTube (modo de privacidad mejorada), solo cuando decides reproducir un video.</li><li>Las imágenes de algunos análisis se cargan desde los servidores de Blogger (Google).</li><li>Herramienta de analítica: {P("indica si usarás Google Analytics u otra; hoy no hay ninguna instalada")}.</li></ul>
 <h2>Cookies</h2><p>El sitio no instala cookies propias. Algunos servicios de terceros pueden hacerlo cuando interactúas con ellos, por ejemplo al reproducir un video. El buscador interno no guarda tus búsquedas.</p>
 <h2>Enlaces externos</h2><p>Los enlaces a brokers, empresas de fondeo y redes sociales llevan a sitios con sus propias políticas de privacidad.</p>
-<h2>Responsable y contacto</h2><p>{AUTOR}. Correo: {P("correo electrónico para temas de privacidad")}.</p>'''),
-     'condiciones': ('Condiciones de uso', 'Condiciones para usar el contenido de NetworkedAsociados.', f'''
+<h2>La Academia</h2><p>La Academia (comunidad.networkedasociados.com) es una plataforma aparte, donde creas una cuenta para usar el curso, el Test Psicotrading y las herramientas del equipo. Datos que guarda la Academia y para qué se usan: {P("lista de datos que pide la Academia al registrarse y al usar la bitácora")}.</p>
+<h2>Medición de visitas</h2><p>{P("confirma si se activa Cloudflare Web Analytics; mide visitas sin cookies ni datos personales")}.</p>
+<h2>Tus derechos</h2><p>Puedes pedir que se consulten, corrijan o eliminen tus datos escribiendo al correo de contacto. {P("un abogado debe confirmar la norma aplicable según el país del responsable")}.</p>
+<h2>Responsable y contacto</h2><p>{AUTOR}, {PAIS}. Correo: {P("correo electrónico para temas de privacidad")}.</p>'''),
+     'condiciones': ('Términos y condiciones', 'Condiciones para usar el contenido y los programas de NetworkedAsociados.', f'''
+{BORRADOR}
+<h2>Responsable</h2><p>{AUTOR}, {PAIS}, bajo la marca NetworkedAsociados. Correo de contacto: {P("correo electrónico de contacto")}.</p>
+<h2>Admisión al equipo</h2><p>Entrar al equipo no es una compra automática. Primero te registras gratis en la Academia y haces el curso gratuito, luego presentas el examen de admisión y tu mentor revisa tu solicitud antes de darte acceso.</p>
+<h2>Precios y campaña de lanzamiento</h2><p>Todos los precios están en dólares estadounidenses (USD). La campaña de lanzamiento está vigente hasta el 28 de febrero de 2027. Al renovar, conservas tu precio de lanzamiento. En Networked Complete, el porcentaje mostrado es el descuento total y no se suma a otros descuentos.</p>
+<h2>Beneficios de afiliación</h2><p>Están disponibles únicamente para usuarios registrados mediante los enlaces oficiales de Networked que mantengan una cuenta o producto activo elegible y cumplan las condiciones de verificación.</p>
+<h2>Reembolsos</h2><p>Consulta la <a href="reembolsos.html">Política de reembolsos</a>.</p>
 <h2>Uso del contenido</h2><p>Puedes leer, compartir y enlazar el contenido citando la fuente. No está permitido copiarlo completo ni presentarlo como propio.</p>
 <h2>Sin garantía de resultados</h2><p>{DISCLAIMER}</p>
 <h2>Productos propios</h2><p>El libro y las aplicaciones tienen sus propias condiciones de compra o uso, indicadas en cada página.</p>
 <h2>Cambios</h2><p>Estas condiciones pueden actualizarse. Última revisión: {fecha(date.today().isoformat())}.</p>'''),
+     'reembolsos': ('Política de reembolsos', 'Cómo pedir un reembolso de los programas de NetworkedAsociados.', f'''
+{BORRADOR}
+<h2>Hay reembolsos dentro de un plazo</h2><p>Puedes pedir un reembolso dentro de un plazo contado desde la compra. Plazo: {P("número de días para pedir el reembolso")}.</p>
+<h2>A qué productos aplica</h2><p>{P("productos y planes que tienen reembolso, y los que no")}.</p>
+<h2>Condiciones</h2><p>{P("condiciones para que el reembolso proceda; no hay ninguna definida todavía")}.</p>
+<h2>Cómo pedirlo</h2><p>Escribe por <a href="{R["whatsapp_directo"]}">WhatsApp</a> o al correo {P("correo electrónico de contacto")} e indica tu nombre, el producto y la fecha de compra.</p>
+<h2>Cómo se devuelve el dinero</h2><p>{P("medio de devolución y tiempo que tarda")}.</p>
+<h2>Responsable</h2><p>{AUTOR}, {PAIS}.</p>'''),
      'afiliados': ('Enlaces de afiliado y conflictos de interés', 'Cómo funcionan los enlaces de afiliado de NetworkedAsociados y qué relaciones comerciales existen.', f'''
 <h2>Cómo funcionan</h2><p>Algunos botones llevan un código de afiliado y aparecen marcados con la etiqueta «afiliado». Si te registras con ellos, recibo un incentivo sin costo adicional para ti.</p>
 <h2>Relaciones actuales</h2><ul>{"".join(f"<li>{esc(e['nombre'])}</li>" for e in EMP if e.get("afiliado"))}</ul>
@@ -701,13 +721,17 @@ def build():
     p404 = layout('/404.html', 'Página no encontrada | NetworkedAsociados', 'La página que buscas no existe.', body, robots='noindex')
     write('/404.html', p404.replace('data-base="./"', 'data-base="/"').replace('href="./', 'href="/').replace('src="./', 'src="/'))
 
-    # Vista previa del nuevo inicio (/nuevo/): no está enlazada, no se indexa y no entra al sitemap.
+    # Nuevo inicio. Mientras "nuevo_inicio_es_portada" sea false en data/config.json, vive en /nuevo/ como vista
+    # previa: sin enlazar, sin indexar y fuera del sitemap. Al ponerlo en true pasa a ser la portada del sitio (/),
+    # se quita el noindex, se añade la etiqueta canonical y /nuevo/ redirige a la portada.
     # Toma calificaciones, estados y resúmenes de data/empresas.json y las lecciones publicadas de data/curso.json.
     tpl_nuevo = os.path.join(ROOT, 'plantillas', 'inicio-nuevo.html')
     if os.path.isfile(tpl_nuevo):
+        portada = bool(CFG.get('nuevo_inicio_es_portada'))
+        base = './' if portada else '../'
         orden = sorted(range(len(EMP)), key=lambda i: (-(EMP[i].get('calificacion') or 0), i))
         emp_js = [{'id': e['id'], 'n': e['nombre'], 'tipo': e['tipo'], 'e': e.get('estado', ''), 'c': e.get('calificacion') or 0,
-                   'p': e.get('zona') == 'peligro', 'r': e.get('resumen', ''), 'url': '../' + url_of(e['analisis'])}
+                   'p': e.get('zona') == 'peligro', 'r': e.get('resumen', ''), 'url': base + url_of(e['analisis'])}
                   for e in (EMP[i] for i in orden)]
         cur_js = {}
         ruta_curso = os.path.join(ROOT, 'data', 'curso.json')
@@ -715,9 +739,27 @@ def build():
             for m in json.load(open(ruta_curso, encoding='utf-8')).get('modulos', []):
                 for l in m.get('lecciones', []):
                     cur_js[str(l.get('numero'))] = {'video': l.get('video') or '', 'duracion': l.get('duracion') or ''}
+        cfg_js = {'redes': [[n, R[k]] for n, k in (('YouTube', 'youtube'), ('Instagram', 'instagram'), ('TikTok', 'tiktok'), ('Canal de WhatsApp', 'canal_whatsapp')) if R.get(k)],
+                  'video': CFG.get('video_fundador') or ''}
         js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
-        write('/nuevo/index.html', open(tpl_nuevo, encoding='utf-8').read()
-              .replace('__EMPRESAS_JSON__', js(emp_js)).replace('__CURSO_JSON__', js(cur_js)))
+        cf = CFG.get('cloudflare_token') or ''
+        analitica = (f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{esc(cf)}"}}\'></script>\n'
+                     if cf else '<!-- Medición de visitas: pega el token de Cloudflare Web Analytics en "cloudflare_token" de data/config.json -->\n')
+        titulo_n = 'Networked Asociados · Educación, investigación y tecnología para traders'
+        desc_n = ('Curso gratuito de índices sintéticos, análisis de brokers y empresas de fondeo, Test Psicotrading '
+                  'y un equipo privado con admisión para traders que se toman el proceso en serio.')
+        pagina = (open(tpl_nuevo, encoding='utf-8').read()
+                  .replace('__EMPRESAS_JSON__', js(emp_js)).replace('__CURSO_JSON__', js(cur_js)).replace('__CFG_JSON__', js(cfg_js))
+                  .replace('__TITLE__', esc(titulo_n)).replace('__DESC__', esc(desc_n))
+                  .replace('__ROBOTS__', '' if portada else '<meta name="robots" content="noindex,nofollow">\n')
+                  .replace('__CANONICAL__', f'<link rel="canonical" href="{DOM}/">\n' if portada else '')
+                  .replace('__OGURL__', DOM + '/').replace('__OGIMG__', DOM + '/assets/og-inicio.png')
+                  .replace('__ANALYTICS__', analitica).replace('__BASE__', base))
+        if portada:
+            write('/index.html', pagina)
+            write('/nuevo/index.html', f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Redirigiendo…</title><link rel="canonical" href="{DOM}/"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../"></head><body><p><a href="../">Ir al inicio</a></p><script>location.replace("../")</script></body></html>')
+        else:
+            write('/nuevo/index.html', pagina)
 
     # sitemap y robots
     sm = ''.join(f'<url><loc>{DOM}{u.replace(" ", "%20")}</loc><lastmod>{d}</lastmod></url>\n' for u, d in sitemap)
