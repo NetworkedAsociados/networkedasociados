@@ -258,6 +258,14 @@ function renderVals() {
     ['¿Puedo cancelar?', 'Sí, si hay una justa causa y dentro de un máximo de 10 días. El valor a devolver se prorratea y se cobra una multa por uso de la plataforma, que depende del plan y del tiempo de uso. Los detalles están en la Política de reembolsos.'],
     ['¿Qué son los índices sintéticos?', 'Son instrumentos que simulan el movimiento de un mercado mediante un algoritmo. No dependen de noticias ni de un activo real, y se pueden operar todos los días. Como todo instrumento de trading, tienen riesgo de pérdida.']
   ];
+  if (!window.__nxFaqLd) {
+    window.__nxFaqLd = true;
+    try {
+      var ld = document.createElement('script'); ld.type = 'application/ld+json';
+      ld.text = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqData.filter(function (f) { return f[1]; }).map(function (f) { return { '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } }; }) });
+      document.head.appendChild(ld);
+    } catch (e) {}
+  }
   var faqs = faqData.map(function (f, i) { return { p: f[0], r: f[1] || PEND, color: f[1] ? '#C9D3E6' : '#FFC24B', open: s.faq === i, toggle: set({ faq: s.faq === i ? -1 : i }) }; });
   var redes = (CFG.redes || []).map(function (r) { return { n: r[0], url: r[1] }; });
   var k = typeof s.k === 'number' ? s.k : 1;
