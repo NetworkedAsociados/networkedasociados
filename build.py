@@ -752,8 +752,14 @@ def build():
         analitica = (f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{esc(cf)}"}}\'></script>\n'
                      if cf else '<!-- Medición de visitas: pega el token de Cloudflare Web Analytics en "cloudflare_token" de data/config.json -->\n')
         titulo_n = 'Networked Asociados · Educación, investigación y tecnología para traders'
-        desc_n = ('Curso gratuito de índices sintéticos, análisis de brokers y empresas de fondeo, Test Psicotrading '
-                  'y un equipo privado con admisión para traders que se toman el proceso en serio.')
+        desc_n = ('Ecosistema para traders: curso gratuito de índices sintéticos, análisis de brokers y empresas de fondeo, '
+                  'Test Psicotrading y un equipo privado con admisión.')
+        ld_n = [{'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Networked Asociados', 'url': DOM + '/',
+                 'logo': DOM + '/assets/logo.png', 'slogan': 'Trabajando en ti para crecer juntos',
+                 'founder': {'@type': 'Person', 'name': 'John Hansen Silva Peña'},
+                 'sameAs': [R[k] for k in ('youtube', 'instagram', 'tiktok') if R.get(k)]},
+                {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Networked Asociados', 'url': DOM + '/', 'inLanguage': 'es'}]
+        analitica += ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' for x in ld_n)
         pagina = (open(tpl_nuevo, encoding='utf-8').read()
                   .replace('__EMPRESAS_JSON__', js(emp_js)).replace('__CURSO_JSON__', js(cur_js)).replace('__CFG_JSON__', js(cfg_js))
                   .replace('__TITLE__', esc(titulo_n)).replace('__DESC__', esc(desc_n))

@@ -34,6 +34,23 @@ assert n == 4, n
 t, n = re.subn(r'(<img (?![^>]*loading=)[^>]*alt="(?!Logo de Networked Asociados" style="width: 50px)[^"]*"[^>]*)>', r'\1 loading="lazy" decoding="async">', t)
 print('img lazy añadidos:', n)
 
+# --- auditoría dic 2026: mensaje central, ecosistema conectado y enlaces del pie ---
+rep('animation-delay: 0.16s">Aprende, investiga,',
+    'animation-delay: 0.16s"><strong style="display: block; margin-bottom: 10px; color: #EEF3FC; font-weight: 600">No necesitas otra estrategia. Necesitas convertirte en un mejor trader.</strong>Aprende, investiga,')
+rep('<div class="nx-pilares" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 0; display: grid;',
+    '<div class="nx-eco" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 0"><div class="nx-rv" style="max-width: 760px">'
+    '<div style="font-family: \'JetBrains Mono\', monospace; font-size: 13px; letter-spacing: 0.14em; color: #7FB0FF">EL ECOSISTEMA NETWORKED</div>'
+    '<h2 style="margin: 14px 0 0; font-family: Sora, sans-serif; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.12; letter-spacing: -0.02em">Un solo proceso, no productos sueltos.</h2>'
+    '<p style="margin: 14px 0 0; color: #A3B0C9; font-size: 17px">Cada herramienta prepara la siguiente: aprendes gratis, investigas dónde operar, mides tu evolución con el método PEG y, si lo decides, te postulas al equipo. Puedes empezar sin comprar nada.</p></div></div>\n'
+    '<div class="nx-pilares" style="max-width: 1240px; margin: 0 auto; padding: 32px 32px 0; display: grid;')
+LNK = '<a href="%s" style="display: inline-block; margin-top: 14px; padding: 6px 0; font-weight: 600; font-size: 14px; color: #7FB0FF; text-decoration: none">%s →</a>'
+for h3, href, txt in (('Aprender', '#curso', 'Ir al curso'), ('Investigar', '#investigacion', 'Ver la investigación'), ('Evolucionar', '#peg', 'Conocer el método PEG'), ('Conectar', '#equipo', 'Cómo entrar al equipo')):
+    t, n = re.subn(r'(>%s</h3><p[^>]*>[^<]*</p>)' % h3, lambda m: m.group(1) + LNK % (href, txt), t); assert n == 1, (h3, n)
+EXP = ''.join('<a href="__BASE__%s" style="padding: 10px 0">%s</a>' % x for x in (('brokers/', 'Brokers'), ('fondeo/', 'Empresas de fondeo'), ('zona-de-peligro/', 'Zona de peligro'), ('libro/', 'Libro'), ('aplicaciones/', 'Aplicaciones'), ('contenido/', 'Contenido'), ('legal/afiliados.html', 'Aviso de afiliados')))
+rep('<span style="flex: 1 1 100%; display: flex; gap: 6px 28px; flex-wrap: wrap"><a href="__BASE__legal/privacidad.html"',
+    '<nav aria-label="Secciones del sitio" style="flex: 1 1 100%; display: flex; gap: 6px 28px; flex-wrap: wrap; font-weight: 600; color: #C9D3E6">' + EXP + '</nav>\n'
+    '<span style="flex: 1 1 100%; display: flex; gap: 6px 28px; flex-wrap: wrap"><a href="__BASE__legal/privacidad.html"')
+
 CSS = r'''
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button{-webkit-tap-highlight-color:transparent}
@@ -72,7 +89,9 @@ h2{font-size:28px!important}
 .nx-stats>div>div:first-child>span:last-child{font-size:13px!important;margin-left:5px!important}
 .nx-stats>div>div:last-child{font-size:12.5px!important;line-height:1.35;margin-top:4px!important}
 #inicio .nx-route{padding:12px 14px!important;gap:12px}
-.nx-pilares{padding:40px 20px 0!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.nx-eco{padding:44px 20px 0!important}
+.nx-eco p{font-size:16px!important}
+.nx-pilares{padding:22px 20px 0!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
 .nx-pilares .nx-card{padding:16px 14px 18px!important}
 .nx-pilares svg{width:24px;height:24px}
 .nx-pilares h3{font-size:17px!important;margin:12px 0 6px!important}
