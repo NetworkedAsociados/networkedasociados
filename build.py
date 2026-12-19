@@ -773,39 +773,18 @@ def build():
         else:
             write('/nuevo/index.html', pagina)
 
-        # ---- /precios/ : página solo de precios (misma plantilla y misma calculadora que la portada) ----
-        import re as _re
-        tp = open(tpl_nuevo, encoding='utf-8').read()
-        for sec_id in ('inicio', 'curso', 'test', 'investigacion', 'peg', 'comunidad', 'academia', 'fundador'):
-            tp = tp.replace(f'href="#{sec_id}"', f'href="../#{sec_id}"')
-        wa_tag = _re.search(r'(<a class="[^"]*" href="https://wa\.me/[^"]*"[^>]*>)(?:<svg[^\n]*?</svg>)?Hablar con John</a>', tp)
-        cab_old = _re.search(r'<span style="color: #7F8CA8">\d+ /</span> Productos y precios</p><h2 (style="[^"]*")>Tu mejor precio está en el largo plazo\.</h2>', tp)
-        assert wa_tag and cab_old, 'La plantilla cambió: revisar la cabecera de precios'
-        cab_new = ('Precios y cómo entrar</p><h1 ' + cab_old.group(1) + '>Empieza gratis. Elige tu plan cuando estés listo.</h1>'
-                   '<p style="margin: 16px 0 0; color: #C9D3E6; font-size: 17px">El curso, el Test Psicotrading, la investigación de empresas y el examen de admisión no tienen costo. '
-                   'Los planes de pago son para quienes deciden entrar al equipo. No es una compra automática: primero te registras, presentas el examen y el mentor revisa tu perfil.</p>'
-                   '<div class="nx-cta" style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px">'
-                   '<a class="nx-btn nx-primary" href="https://comunidad.networkedasociados.com/" style="padding: 15px 24px">Crear mi cuenta gratis</a>'
-                   + wa_tag.group(1) + 'Hablar con John</a></div>')
-        tp = tp.replace(cab_old.group(0), cab_new)
-        _w = lambda s: f'#nx-app div:has(>{s}):not(:has(>.nx-top))'
-        css_p = ('<style>#inicio,.nx-ticker,.nx-eco,.nx-pilares,#curso,#test,#investigacion,#peg,#comunidad,#academia,#fundador,.nx-retos,'
-                 + ','.join(_w(s) for s in ('#curso', '#test', '#investigacion', '#peg', '#comunidad', '#academia', '#fundador', '.nx-ticker'))
-                 + '{display:none!important}'
-                 '.nx-resumen{display:none!important}.nx-more[data-open="false"]{display:block!important}'
-                 '#nx-app div:has(>.nx-top){display:flex;flex-direction:column}'
-                 + _w('#precios') + '{order:1;border-top:0!important}' + _w('#equipo') + ',#nx-app div:has(>.nx-top)>#equipo{order:2}'
-                 + _w('#preguntas') + ',#nx-app div:has(>.nx-top)>#preguntas{order:3}' + _w('.nx-pie') + '{order:9}'
-                 '#precios{padding-top:56px!important}@media (max-width:640px){#precios{padding-top:32px!important}#precios h1{font-size:30px!important}}</style>\n')
-        titulo_p = 'Precios y planes · Networked Asociados'
-        desc_p = ('Precios de Networked Asociados: productos, combos de lanzamiento y calculadora de descuentos por afiliación. '
-                  'Simula tu plan y mira cómo entrar al equipo.')
+        # ---- /precios/ : embudo de precios (misma plantilla y misma calculadora que la portada) ----
+        import precios_pagina
+        tp, css_p, extra_p = precios_pagina.aplicar(open(tpl_nuevo, encoding='utf-8').read())
+        titulo_p = 'Precios · Networked Academy'
+        desc_p = ('Productos y precios de Networked: curso gratuito, libro de psicotrading, plantilla NRZ, comunidad y mentoría, '
+                  'paquetes con descuento y beneficios para afiliados.')
         emp_p = [dict(e, url='../' + e['url'][len(base):]) for e in emp_js]
         pag_p = (tp.replace('__EMPRESAS_JSON__', js(emp_p)).replace('__CURSO_JSON__', js(cur_js)).replace('__CFG_JSON__', js(cfg_js))
                  .replace('__TITLE__', esc(titulo_p)).replace('__DESC__', esc(desc_p))
                  .replace('__ROBOTS__', css_p).replace('__CANONICAL__', f'<link rel="canonical" href="{DOM}/precios/">\n')
                  .replace('__OGURL__', DOM + '/precios/').replace('__OGIMG__', DOM + '/assets/og-inicio.png')
-                 .replace('__ANALYTICS__', analitica).replace('__BASE__', '../'))
+                 .replace('__ANALYTICS__', extra_p + analitica).replace('__BASE__', '../'))
         write('/precios/index.html', pag_p); sitemap.append(('/precios/', date.today().isoformat()))
 
     # sitemap y robots
