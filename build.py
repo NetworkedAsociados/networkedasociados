@@ -774,11 +774,11 @@ def build():
             write('/nuevo/index.html', pagina)
 
         # ---- /precios/ : embudo de precios (misma plantilla y misma calculadora que la portada) ----
-        import precios_embudo
-        tp, css_p, extra_p = precios_embudo.aplicar(open(tpl_nuevo, encoding='utf-8').read())
-        titulo_p = 'Precios y planes · Networked Academy'
-        desc_p = ('Descubre por dónde empezar en Networked: diagnóstico de 5 preguntas, método PEG, productos, combos de lanzamiento '
-                  'y simulador de descuentos por afiliación.')
+        import precios_pagina
+        tp, css_p, extra_p = precios_pagina.aplicar(open(tpl_nuevo, encoding='utf-8').read())
+        titulo_p = 'Precios · Networked Academy'
+        desc_p = ('Productos y precios de Networked: curso gratuito, libro de psicotrading, plantilla NRZ, comunidad y mentoría, '
+                  'paquetes con descuento y beneficios para afiliados.')
         emp_p = [dict(e, url='../' + e['url'][len(base):]) for e in emp_js]
         pag_p = (tp.replace('__EMPRESAS_JSON__', js(emp_p)).replace('__CURSO_JSON__', js(cur_js)).replace('__CFG_JSON__', js(cfg_js))
                  .replace('__TITLE__', esc(titulo_p)).replace('__DESC__', esc(desc_p))
